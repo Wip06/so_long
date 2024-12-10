@@ -1,0 +1,32 @@
+so_long/
+├── Makefile
+├── so_long.h                # Fichier d'en-tête principal
+├── src/                     # Dossier pour les fichiers source (.c)
+│   ├── main.c               # Point d'entrée du programme
+│   ├── init/                # Initialisation des structures et données
+│   │   ├── init_game.c      # Initialisation des variables de jeu
+│   │   ├── init_map.c       # Chargement et validation de la carte
+│   ├── render/              # Gestion de l'affichage
+│   │   ├── render_map.c     # Affichage de la carte
+│   │   ├── render_player.c  # Affichage du joueur
+│   │   ├── render_utils.c   # Fonctions utilitaires pour l'affichage
+│   ├── input/               # Gestion des entrées clavier
+│   │   ├── handle_input.c   # Gestion des mouvements du joueur
+│   │   ├── key_hooks.c      # Hooks des événements clavier
+│   ├── utils/               # Fonctions utilitaires
+│       ├── errors.c         # Gestion des erreurs
+│       ├── free_resources.c # Libération de la mémoire
+│       ├── validation.c     # Validation de la carte
+│       ├── pathfinding.c    # Algorithme pour vérifier la validité des chemins
+├── assets/                  # Ressources du jeu
+│   ├── sprites/             # Sprites (images) pour les murs, sol, joueur, etc.
+│   │   ├── player.xpm
+│   │   ├── wall.xpm
+│   │   ├── collectible.xpm
+│   │   ├── exit.xpm
+│   ├── maps/                # Cartes en format .ber
+│       ├── example_map.ber  # Carte d'exemple pour les tests
+│       ├── test_map.ber     # Autre carte pour le débogage
+├── docs/                    # Documentation (facultatif)
+│   ├── README.md            # Explication du projet
+│   ├── notes.txt            # Notes personnelles ou instructions
