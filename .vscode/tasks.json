@@ -4,9 +4,6 @@
 			"type": "shell",
 			"label": "make",
 			"command": "make",
-			"args": [
-				"re"
-			],
 			"problemMatcher": [],
 		}
 	],

@@ -15,8 +15,7 @@ $(MLX_DIR):
 $(MLX): $(MLX_DIR)
 	make -C $(MLX_DIR)
 
-
-$(NAME): $(OBJS) $(MLX)
+$(NAME): $(MLX) $(OBJS)
 	cc $(CFLAGS) -o $@ $^ $(MLX) $(LIBS)
 
 %.o: %.c
