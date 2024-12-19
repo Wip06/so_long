@@ -1,43 +1,38 @@
-CC = cc
-
-CFLAGS = -Wall -Werror -Wextra -g -fsanitize=address
-
-SRCS = src/main.c src/init/init_map.c src/init/init_game.c src/utils/get_next_line_bonus.c src/utils/get_next_line_utils_bonus.c \
-		src/utils/map_validation.c 
-
+CFLAGS = -g
+LIBS = -lXext -lX11 -lm
+SRCS = main.c
 OBJS = $(SRCS:.c=.o)
+NAME = so_long
 
 MLX_DIR = mlx
 MLX = $(MLX_DIR)/libmlx.a
 
+all: $(NAME)
+
+$(MLX_DIR):
+	git clone https://github.com/42Paris/minilibx-linux.git $(MLX_DIR)
+
 $(MLX): $(MLX_DIR)
 	make -C $(MLX_DIR)
 
-NAME = so_long
 
-RM = rm -f
+$(NAME): $(OBJS) $(MLX)
+	cc $(CFLAGS) -o $@ $^ $(MLX) $(LIBS)
 
-LIBS = -lXext -lX11 -lm
+%.o: %.c
+	cc $(CFLAGS) -c $< -o $@
 
-all:	$(NAME)
+mlx_clean:
+	@if [ -d $(MLX_DIR) ]; then \
+		make -C $(MLX_DIR) clean; \
+	fi
 
-$(NAME):	$(OBJS) $(MLX)
-		$(CC) $(CFLAGS) -o $@ $^ $(MLX) $(LIBS)
+clean: mlx_clean
+	rm -f $(OBJS)
 
-%.o:	%.c
-			$(CC) $(CFLAGS) -c $< -o $@
-clean:
-			$(RM) $(OBJS)
-			make -C $(MLX_DIR) clean
-
-fclean:	clean
-			$(RM) $(NAME)
-			make -C $(MLX_DIR) clean
+fclean: mlx_clean
+	rm -f $(OBJS) $(NAME)
 
 re:	fclean all
 
-run: re
-	#valgrind --leak-check=full --show-leak-kinds=all 
-	./so_long
-
-.PHONY:	all clean fclean re run
+.PHONY:	all clean fclean re
