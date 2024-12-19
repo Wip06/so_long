@@ -1,4 +1,4 @@
-CFLAGS = -g
+CFLAGS = -O3
 LIBS = -lXext -lX11 -lm
 SRCS = main.c
 OBJS = $(SRCS:.c=.o)
