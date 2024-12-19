@@ -1,8 +1,9 @@
 CC = cc
 
-CFLAGS = -Wall -Werror -Wextra
+CFLAGS = -Wall -Werror -Wextra -g -fsanitize=address
 
-SRCS = src/main.c src/init/init_map.c src/utils/get_next_line_bonus.c src/utils/get_next_line_utils_bonus.c
+SRCS = src/main.c src/init/init_map.c src/init/init_game.c src/utils/get_next_line_bonus.c src/utils/get_next_line_utils_bonus.c \
+		src/utils/map_validation.c 
 
 OBJS = $(SRCS:.c=.o)
 
@@ -24,7 +25,7 @@ $(NAME):	$(OBJS) $(MLX)
 		$(CC) $(CFLAGS) -o $@ $^ $(MLX) $(LIBS)
 
 %.o:	%.c
-			$(CC) $(CFLAGS) -c $< -o $@ -O3
+			$(CC) $(CFLAGS) -c $< -o $@
 clean:
 			$(RM) $(OBJS)
 			make -C $(MLX_DIR) clean
@@ -36,6 +37,7 @@ fclean:	clean
 re:	fclean all
 
 run: re
-	valgrind --leak-check=full --show-leak-kinds=all ./so_long
+	#valgrind --leak-check=full --show-leak-kinds=all 
+	./so_long
 
 .PHONY:	all clean fclean re run
