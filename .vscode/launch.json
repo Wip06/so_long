@@ -1,0 +1,13 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Launch Debug",
+			"type": "cppdbg",
+			"request": "launch",
+			"program": "${workspaceFolder}/so_long", // A CHANGER
+			"cwd": "${workspaceFolder}",
+			// "preLaunchTask": "make"
+		}
+	]
+}
