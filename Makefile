@@ -3,7 +3,7 @@ CC = cc
 CFLAGS = -Wall -Werror -Wextra -g -fsanitize=address
 
 SRCS = src/main.c src/init/init_map.c src/init/init_game.c src/utils/get_next_line_bonus.c src/utils/get_next_line_utils_bonus.c \
-		src/utils/map_validation.c 
+		src/utils/map_validation.c src/input/put_pixel.c src/input/key_hook.c src/input/manage_positions.c
 
 OBJS = $(SRCS:.c=.o)
 
