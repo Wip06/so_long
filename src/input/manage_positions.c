@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/21 23:12:03 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/21 23:23:43 by ycandela         ###   ########.fr       */
+/*   Updated: 2024/12/22 09:16:13 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ int loop_hook(t_game *game)
 {
 	game->cam_target_x = game->player_target_x + 0.5;
 	game->cam_target_y = game->player_target_y + 0.5;
+	collect_item(game);
 	update_cam_pos(game);
 	update_player_pos(game);
 	draw_map(game);

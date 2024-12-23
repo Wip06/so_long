@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/21 23:33:33 by ycandela         ###   ########.fr       */
+/*   Updated: 2024/12/23 11:45:26 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ void	init_game(t_game *game)
 	game->collect = 0;
 	game->moves = 0;
 	game->exit_count = 0;
+	game->current_frame = 0;
 }
 
 int		load_textures(t_game *game)
@@ -49,7 +50,8 @@ int		load_textures(t_game *game)
 	game->floor = mlx_xpm_file_to_image(game->mlx, "assets/sprites/tileset/tile_grass/grass_flower.xpm", &width, &height);
 	if (!game->floor)
 		return (printf("Error: Failed to load floor texture\n"), 0);
-	game->player = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/move_cat/move_cat3.xpm", &width, &height);
+	mlx_loop_hook(game->mlx, update_animation, game);
+	//game->player = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/move_cat/move_cat3.xpm", &width, &height);
 	if (!game->player)
 		return (printf("Error: Failed to load player texture\n"), 0);
 	game->exit = mlx_xpm_file_to_image(game->mlx, "assets/sprites/tileset/ladder_1.xpm", &width, &height);

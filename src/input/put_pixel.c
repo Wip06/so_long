@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/21 11:08:25 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/21 11:18:49 by ycandela         ###   ########.fr       */
+/*   Updated: 2024/12/22 09:26:10 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void ft_put_raw_pixel(t_game *game, int x, int y, int color)
 	t_img *screen = (t_img*)game->screen;
 	int *data = (int *)screen->data;
 	if (x < 0 || x >= screen->width || y < 0 || y >= screen->height)
-		return;
+		return ;
 	data[y * screen->width + x] = color;
 }
 

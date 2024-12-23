@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/21 23:28:29 by ycandela         ###   ########.fr       */
+/*   Updated: 2024/12/23 10:26:42 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,9 @@ typedef struct s_game
 	void	*player;			// Texture player
 	void	*exit;				// Texture sortie
 	void	*collectible;		// Texture collectible
+	void	*wait_sprite[7];	// Animation d'attente
+	int		current_frame;		// Step d'affichage
+	int		total_wait_frame;	// Nombre de sprite d'attente
 }				t_game;
 
 
@@ -104,4 +107,12 @@ int		loop_hook(t_game *game);
 int		destroy_hook(t_game	*game);
 char	get_tile(t_game *game, int x, int y);
 
+	// collect
+void	collect_item(t_game *game);
+
+	// wait_cat
+void    wait_cat_anim(t_game *game);
+
+	//sprite_management
+int    update_animation(void *param);
 #endif
