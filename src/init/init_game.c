@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/23 11:45:26 by ycandela         ###   ########.fr       */
+/*   Updated: 2024/12/27 12:55:35 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	init_game(t_game *game)
 	game->collect = 0;
 	game->moves = 0;
 	game->exit_count = 0;
-	game->current_frame = 0;
+	//game->current_frame = 0;
 }
 
 int		load_textures(t_game *game)
@@ -51,7 +51,7 @@ int		load_textures(t_game *game)
 	if (!game->floor)
 		return (printf("Error: Failed to load floor texture\n"), 0);
 	mlx_loop_hook(game->mlx, update_animation, game);
-	//game->player = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/move_cat/move_cat3.xpm", &width, &height);
+	game->player = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/move_cat/move_cat3.xpm", &width, &height);
 	if (!game->player)
 		return (printf("Error: Failed to load player texture\n"), 0);
 	game->exit = mlx_xpm_file_to_image(game->mlx, "assets/sprites/tileset/ladder_1.xpm", &width, &height);
@@ -74,11 +74,11 @@ void	draw_map(t_game *game)
 	y = 0;
 	while (y < game->height)
 	{
-		// printf("Drawing row %zu\n", y);
+		//printf("Drawing row %zu\n", y);
 		x = 0;
 		while (x < game->width)
 		{
-			// printf("Drawing column %zu (char: %c)\n", x, game->map[y][x]);
+			//printf("Drawing column %zu (char: %c)\n", x, game->map[y][x]);
 			ft_transparent(game, game->floor, x * 32, y * 32);
 			if (game->map[y][x] == '1')
 				ft_transparent(game, game->wall, x * 32, y * 32);

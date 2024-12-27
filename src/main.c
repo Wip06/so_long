@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:44:55 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/23 11:45:09 by ycandela         ###   ########.fr       */
+/*   Updated: 2024/12/27 12:57:39 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,12 +52,14 @@ int		main(void)
 		return (1);
 	}
 	load_textures(&game);
-	wait_cat_anim(&game);
-	mlx_hook(game.win, 17, 0, destroy_hook, &game);
+	load_wait_cat_anim(&game);
+	load_move_cat_anim(&game);
+	load_dead_cat_anim(&game);
 	mlx_hook(game.win, 2, 1, key_press_hook, &game);
+	mlx_hook(game.win, 17, 0, destroy_hook, &game);
 	//mlx_hook(game.win, 2, 1L << 0, handle_keypress, NULL);
-	//mlx_loop_hook(game.mlx, update_animation, &game);
 	mlx_loop_hook(game.mlx, loop_hook, &game);
+	//mlx_loop_hook(game.mlx, update_animation, &game);  Animation !
 	mlx_loop(game.mlx);
 	mlx_destroy_image(game.mlx, game.screen);
 	mlx_destroy_window(game.mlx, game.win);
