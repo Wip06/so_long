@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/27 12:55:35 by ycandela         ###   ########.fr       */
+/*   Updated: 2024/12/27 14:55:35 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ void	init_game(t_game *game)
 	game->collect = 0;
 	game->moves = 0;
 	game->exit_count = 0;
-	//game->current_frame = 0;
 }
 
 int		load_textures(t_game *game)
@@ -50,7 +49,6 @@ int		load_textures(t_game *game)
 	game->floor = mlx_xpm_file_to_image(game->mlx, "assets/sprites/tileset/tile_grass/grass_flower.xpm", &width, &height);
 	if (!game->floor)
 		return (printf("Error: Failed to load floor texture\n"), 0);
-	mlx_loop_hook(game->mlx, update_animation, game);
 	game->player = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/move_cat/move_cat3.xpm", &width, &height);
 	if (!game->player)
 		return (printf("Error: Failed to load player texture\n"), 0);
@@ -90,8 +88,9 @@ void	draw_map(t_game *game)
 		}
 		y++;
 	}
-	printf("%d\n", game->player_target_x);
-	ft_transparent(game, game->player, game->player_x * 32, game->player_y * 32 - 8);
+	//printf("%d\n", game->player_target_x);
+	ft_transparent(game, game->wait_sprite[game->current_frame / FRAMERATE % game->total_wait_frame], game->player_x * 32, game->player_y * 32 - 8);
+	
 	mlx_put_image_to_window(game->mlx, game->win, game->screen, 0, 0);
 }
 

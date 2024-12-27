@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/27 12:55:55 by ycandela         ###   ########.fr       */
+/*   Updated: 2024/12/27 14:48:32 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@
 
 # define WIDTH 720
 # define HEIGHT 480
+# define FRAMERATE 7
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42

@@ -34,6 +34,7 @@ int key_press_hook(int key, t_game *game)
 		game->player_target_x++;
 		game->moves++;	
 	}
+	printf("Moves : %d\n", game->moves);
 	//collect_item(game);
 	return (0);
 }

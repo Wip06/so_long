@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/22 00:26:30 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/22 21:30:21 by ycandela         ###   ########.fr       */
+/*   Updated: 2024/12/27 14:54:57 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,11 @@
 
 void    collect_item(t_game *game)
 {
-    if (game->map[(int)game->player_y][(int)game->player_x] == 'C')
+    if (game->map[game->player_target_y][game->player_target_x] == 'C')
     {
-        game->map[(int)game->player_y][(int)game->player_x] = '0';
+        game->map[game->player_target_y][game->player_target_x] = '0';
         game->collect++;
+        printf("MIAM !\n");
+        
     }
 }
