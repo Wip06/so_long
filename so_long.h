@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/27 14:48:32 by ycandela         ###   ########.fr       */
+/*   Updated: 2024/12/27 17:00:48 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 
 # define WIDTH 720
 # define HEIGHT 480
-# define FRAMERATE 7
+# define FRAMERATE 12
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
@@ -117,6 +117,7 @@ void	collect_item(t_game *game);
 void    load_wait_cat_anim(t_game *game);
 void    load_move_cat_anim(t_game *game);
 void    load_dead_cat_anim(t_game *game);
+void	load_animations(t_game *game);
 
 	//sprite_management
 int    update_animation(void *param);

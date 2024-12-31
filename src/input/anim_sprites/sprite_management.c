@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/22 09:45:00 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/27 12:56:51 by ycandela         ###   ########.fr       */
+/*   Updated: 2024/12/27 16:59:17 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int    update_animation(void *param)
     printf("Update_anim");
     // Afficher le sprite actuel
         printf("current_frame : %d\n", game->current_frame);
-        mlx_put_image_to_window(game->mlx, game->win, game->wait_sprite[game->current_frame % game->total_wait_frame], game->player_x, game->player_y);
+        mlx_put_image_to_window(game->mlx, game->win, game->dead_cat[game->current_frame % game->total_wait_frame], game->player_x, game->player_y);
 
     // Passer au sprite suivant
         game->current_frame++;
