@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/22 09:31:59 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/27 13:22:14 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/04 20:33:55 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ void    load_move_cat_anim(t_game *game)
     if (!game->move_cat[0] || !game->move_cat[1] || !game->move_cat[2] || !game->move_cat[3] || !game->move_cat[4] || !game->move_cat[5] ||
     !game->move_cat[6])
     printf("Error: Failed to load move sprite\n");
-    game->total_wait_frame = 7;
+    game->total_move_frame = 7;
 }
 
 void    load_dead_cat_anim(t_game *game)
@@ -73,7 +73,7 @@ void    load_dead_cat_anim(t_game *game)
     game->dead_cat[9] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/dead_cat/dead_cat10.xpm", &width, &height);
 
     if (!game->dead_cat[0] || !game->dead_cat[1] || !game->dead_cat[2] || !game->dead_cat[3] || !game->dead_cat[4] || !game->dead_cat[5] ||
-    !game->dead_cat[6] || !game->dead_cat[7] || !game->dead_cat[8] || !game->dead_cat[9] || !game->dead_cat[10])
+    !game->dead_cat[6] || !game->dead_cat[7] || !game->dead_cat[8] || !game->dead_cat[9])
     printf("Error: Failed to load dead sprite\n");
-    game->total_wait_frame = 7;
+    game->total_death_frame = 10;
 }

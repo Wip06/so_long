@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/27 17:00:48 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/04 20:33:33 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,8 @@ typedef struct s_game
 	void	*dead_cat[10];		// Animation de mort
 	int		current_frame;		// Step d'affichage
 	int		total_wait_frame;	// Nombre de sprite d'attente
+	int 	total_move_frame;	// Nombre de sprite de mouvement
+	int		total_death_frame;	// Nombre de sprite de mort
 }				t_game;
 
 
@@ -120,5 +122,8 @@ void    load_dead_cat_anim(t_game *game);
 void	load_animations(t_game *game);
 
 	//sprite_management
-int    update_animation(void *param);
+//int    update_animation(void *param);
+	// Exit_game
+void	exit_game(t_game *game);
+
 #endif

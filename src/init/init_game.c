@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/28 17:59:09 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/07 09:42:22 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,20 +63,14 @@ void	draw_map(t_game *game)
 	size_t x;
 	size_t y;
 
-	//printf("Starting draw_map\n");
 	if (!game || !game->map || !game->mlx || !game->win)
-	{
-		printf("Error: NULL pointer in draw_map\n");
-		return ;
-	}
+			return ;
 	y = 0;
 	while (y < game->height)
 	{
-		//printf("Drawing row %zu\n", y);
 		x = 0;
 		while (x < game->width)
 		{
-			//printf("Drawing column %zu (char: %c)\n", x, game->map[y][x]);
 			ft_transparent(game, game->floor, x * 32, y * 32);
 			if (game->map[y][x] == '1')
 				ft_transparent(game, game->wall, x * 32, y * 32);
@@ -88,9 +82,7 @@ void	draw_map(t_game *game)
 		}
 		y++;
 	}
-	//printf("%d\n", game->player_target_x);
 	ft_transparent(game, game->wait_sprite[game->current_frame / FRAMERATE % game->total_wait_frame], game->player_x * 32, game->player_y * 32 - 8);
-	
 	mlx_put_image_to_window(game->mlx, game->win, game->screen, 0, 0);
 }
 

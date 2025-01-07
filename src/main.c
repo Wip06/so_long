@@ -6,15 +6,14 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:44:55 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/27 15:46:15 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/04 19:31:11 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../so_long.h"
 
-// int handle_keypress(int keycode, void *param)
+// int handle_keypress(int keycode)
 // {
-//     (void)param; // Si tu n'as pas besoin de ce paramètre, ignore-le
 //     printf("Touche pressée : %d\n", keycode);
 //     return (0);
 // }
@@ -32,7 +31,7 @@ int		main(void)
 	}
 	// if (!validate_map(&game))
 	// 	printf("QQQQQQQ");
-	printf("Map loaded: width = %zu, height = %zu\n", game.width, game.height);
+	//printf("Map loaded: width = %zu, height = %zu\n", game.width, game.height);
 	game.mlx = mlx_init();
 	if (!game.mlx)
 		return (1);
