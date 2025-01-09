@@ -1,0 +1,31 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   animations.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/09 11:10:47 by ycandela          #+#    #+#             */
+/*   Updated: 2025/01/09 11:22:07 by ycandela         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../../so_long.h"
+
+float	distance_to_target(t_game *game)
+{
+	float diff_x;
+	float diff_y;
+	
+	diff_x = game->player_target_x - game->player_x;
+	diff_y = game->player_target_y - game->player_y;
+	return (sqrtf(diff_x * diff_x + diff_y * diff_y));
+}
+
+void	draw_player(t_game *game)
+{
+	if (distance_to_target(game) > 0.01)
+		ft_transparent(game, game->move_cat[game->current_frame / FRAMERATE % game->total_move_frame], game->player_x * 32, game->player_y * 32 - 8);
+	else 
+		ft_transparent(game, game->wait_cat[game->current_frame / FRAMERATE % game->total_wait_frame], game->player_x * 32, game->player_y * 32 - 8);
+}

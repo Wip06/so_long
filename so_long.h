@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/04 20:33:33 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/09 11:19:59 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <fcntl.h>
+# include <math.h>
 
 # define WIDTH 720
 # define HEIGHT 480
@@ -57,10 +58,10 @@ typedef struct s_game
 	void	*player;			// Texture player
 	void	*exit;				// Texture sortie
 	void	*collectible;		// Texture collectible
-	void	*wait_sprite[7];	// Animation d'attente
+	void	*wait_cat[7];		// Animation d'attente
 	void	*move_cat[7];		// Animation de mouvement
 	void	*dead_cat[10];		// Animation de mort
-	int		current_frame;		// Step d'affichage
+	int		current_frame;		// Frequence d'affichage
 	int		total_wait_frame;	// Nombre de sprite d'attente
 	int 	total_move_frame;	// Nombre de sprite de mouvement
 	int		total_death_frame;	// Nombre de sprite de mort
@@ -125,5 +126,8 @@ void	load_animations(t_game *game);
 //int    update_animation(void *param);
 	// Exit_game
 void	exit_game(t_game *game);
+
+float	distance_to_target(t_game *game);
+void	draw_player(t_game *game);
 
 #endif

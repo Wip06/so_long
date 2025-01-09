@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/22 09:31:59 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/04 20:33:55 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/07 11:53:59 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,16 +19,16 @@ void    load_wait_cat_anim(t_game *game)
     
     width = (int)game->width;
     height = (int)game->height;
-    game->wait_sprite[0] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/wait_cat/wait_cat1.xpm", &width, &height);
-    game->wait_sprite[1] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/wait_cat/wait_cat2.xpm", &width, &height);
-    game->wait_sprite[2] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/wait_cat/wait_cat3.xpm", &width, &height);
-    game->wait_sprite[3] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/wait_cat/wait_cat4.xpm", &width, &height);
-    game->wait_sprite[4] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/wait_cat/wait_cat5.xpm", &width, &height);
-    game->wait_sprite[5] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/wait_cat/wait_cat6.xpm", &width, &height);
-    game->wait_sprite[6] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/wait_cat/wait_cat7.xpm", &width, &height);
+    game->wait_cat[0] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/wait_cat/wait_cat1.xpm", &width, &height);
+    game->wait_cat[1] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/wait_cat/wait_cat2.xpm", &width, &height);
+    game->wait_cat[2] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/wait_cat/wait_cat3.xpm", &width, &height);
+    game->wait_cat[3] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/wait_cat/wait_cat4.xpm", &width, &height);
+    game->wait_cat[4] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/wait_cat/wait_cat5.xpm", &width, &height);
+    game->wait_cat[5] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/wait_cat/wait_cat6.xpm", &width, &height);
+    game->wait_cat[6] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/wait_cat/wait_cat7.xpm", &width, &height);
     
-    if (!game->wait_sprite[0] || !game->wait_sprite[1] || !game->wait_sprite[2] || !game->wait_sprite[3] || !game->wait_sprite[4] || !game->wait_sprite[5] ||
-    !game->wait_sprite[6])
+    if (!game->wait_cat[0] || !game->wait_cat[1] || !game->wait_cat[2] || !game->wait_cat[3] || !game->wait_cat[4] || !game->wait_cat[5] ||
+    !game->wait_cat[6])
     printf("Error: Failed to load wait sprite\n");
     game->total_wait_frame = 7;
 }
@@ -73,7 +73,7 @@ void    load_dead_cat_anim(t_game *game)
     game->dead_cat[9] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/dead_cat/dead_cat10.xpm", &width, &height);
 
     if (!game->dead_cat[0] || !game->dead_cat[1] || !game->dead_cat[2] || !game->dead_cat[3] || !game->dead_cat[4] || !game->dead_cat[5] ||
-    !game->dead_cat[6] || !game->dead_cat[7] || !game->dead_cat[8] || !game->dead_cat[9])
+!game->dead_cat[6] || !game->dead_cat[7] || !game->dead_cat[8] || !game->dead_cat[9])
     printf("Error: Failed to load dead sprite\n");
     game->total_death_frame = 10;
 }

@@ -4,7 +4,7 @@ CFLAGS = -Wall -Werror -Wextra -g -fsanitize=address
 
 SRCS = src/main.c src/init/init_map.c src/init/init_game.c src/utils/get_next_line_bonus.c src/utils/get_next_line_utils_bonus.c \
 		src/utils/map_validation.c src/input/put_pixel.c src/input/key_hook.c src/input/manage_positions.c src/input/collect.c \
-		src/input/anim_sprites/sprite_management.c src/input/anim_sprites/load_animation_sprites.c src/input/exit_game.c
+		src/input/anim_sprites/sprite_management.c src/input/anim_sprites/load_animation_sprites.c src/input/exit_game.c src/input/anim_sprites/animations.c
 
 OBJS = $(SRCS:.c=.o)
 

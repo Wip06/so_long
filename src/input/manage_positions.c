@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/21 23:12:03 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/27 15:36:23 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/09 10:08:35 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,6 @@ int loop_hook(t_game *game)
 	update_player_pos(game);
 	draw_map(game);
 	game->current_frame++;
-	
 	return 0;
 }
 

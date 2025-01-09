@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/07 09:42:22 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/09 11:19:46 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ void	init_game(t_game *game)
 	game->player_target_y = 1;
 	game->player_x = game->cam_target_x;
 	game->player_y = game->cam_target_y;
-	game->collect = 0;
 	game->moves = 0;
+	game->collect = 0;
 	game->exit_count = 0;
 }
 
@@ -40,18 +40,15 @@ int		load_textures(t_game *game)
 	
 	width = 0;
 	height = 0;
-	game->wall = mlx_xpm_file_to_image(game->mlx, "assets/sprites/tileset/tile_rocks/big_rock.xpm", &width, &height);
+	game->wall = mlx_xpm_file_to_image(game->mlx, "assets/sprites/tileset/big_rock.xpm", &width, &height);
 	if (!game->wall)
 		return (printf("Error: Failed to load wall texture\n"), 0);
 	game->collectible = mlx_xpm_file_to_image(game->mlx, "assets/sprites/tileset/collectible.xpm", &width, &height);
 	if (!game->collectible)
 		return (printf("Error: Failed to load collectible texture\n"), 0);
-	game->floor = mlx_xpm_file_to_image(game->mlx, "assets/sprites/tileset/tile_grass/grass_flower.xpm", &width, &height);
+	game->floor = mlx_xpm_file_to_image(game->mlx, "assets/sprites/tileset/grass_flower.xpm", &width, &height);
 	if (!game->floor)
 		return (printf("Error: Failed to load floor texture\n"), 0);
-	game->player = mlx_xpm_file_to_image(game->mlx, "assets/sprites/sprite_cat/move_cat/move_cat3.xpm", &width, &height);
-	if (!game->player)
-		return (printf("Error: Failed to load player texture\n"), 0);
 	game->exit = mlx_xpm_file_to_image(game->mlx, "assets/sprites/tileset/ladder_1.xpm", &width, &height);
 	if (!game->collectible)
 		return (printf("Error: Failed to load collectible texture\n"), 0);
@@ -62,9 +59,15 @@ void	draw_map(t_game *game)
 {
 	size_t x;
 	size_t y;
+	int i = 0;
 
 	if (!game || !game->map || !game->mlx || !game->win)
 			return ;
+	while (i < WIDTH * HEIGHT)
+	{
+		ft_put_raw_pixel(game, i % WIDTH, i / WIDTH, 0x0);
+		i++;
+	}
 	y = 0;
 	while (y < game->height)
 	{
@@ -82,7 +85,6 @@ void	draw_map(t_game *game)
 		}
 		y++;
 	}
-	ft_transparent(game, game->wait_sprite[game->current_frame / FRAMERATE % game->total_wait_frame], game->player_x * 32, game->player_y * 32 - 8);
+	draw_player(game);
 	mlx_put_image_to_window(game->mlx, game->win, game->screen, 0, 0);
 }
-
