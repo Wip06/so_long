@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 11:10:47 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/09 11:22:07 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/12 15:20:06 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,3 +29,4 @@ void	draw_player(t_game *game)
 	else 
 		ft_transparent(game, game->wait_cat[game->current_frame / FRAMERATE % game->total_wait_frame], game->player_x * 32, game->player_y * 32 - 8);
 }
+

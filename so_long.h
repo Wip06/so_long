@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/09 11:19:59 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/12 15:16:11 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,10 +61,14 @@ typedef struct s_game
 	void	*wait_cat[7];		// Animation d'attente
 	void	*move_cat[7];		// Animation de mouvement
 	void	*dead_cat[10];		// Animation de mort
+	void	*idle_bad[10];		// Animation attente enemi
+	void	*attack_bad[7];		// Animation attaque
 	int		current_frame;		// Frequence d'affichage
 	int		total_wait_frame;	// Nombre de sprite d'attente
 	int 	total_move_frame;	// Nombre de sprite de mouvement
 	int		total_death_frame;	// Nombre de sprite de mort
+	int		total_idle_frame;	// Nombre de sprite d'attente enemi
+	int		total_attack_frame;	// Nombre de sprite d'attaque
 }				t_game;
 
 
@@ -116,11 +120,14 @@ char	get_tile(t_game *game, int x, int y);
 	// collect
 void	collect_item(t_game *game);
 
-	// anim_cat
+	// load_cat_animation
 void    load_wait_cat_anim(t_game *game);
 void    load_move_cat_anim(t_game *game);
 void    load_dead_cat_anim(t_game *game);
 void	load_animations(t_game *game);
+
+	// load_enemy_animation
+void	load_idle_bad(t_game *game);
 
 	//sprite_management
 //int    update_animation(void *param);
