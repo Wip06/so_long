@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 11:10:47 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/12 15:20:06 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/13 10:20:20 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,8 @@ float	distance_to_target(t_game *game)
 void	draw_player(t_game *game)
 {
 	if (distance_to_target(game) > 0.01)
-		ft_transparent(game, game->move_cat[game->current_frame / FRAMERATE % game->total_move_frame], game->player_x * 32, game->player_y * 32 - 8);
+		ft_transparent(game, game->move_cat[game->current_frame / FRAMERATE % game->move_frame], game->player_x * 32, game->player_y * 32 - 8);
 	else 
-		ft_transparent(game, game->wait_cat[game->current_frame / FRAMERATE % game->total_wait_frame], game->player_x * 32, game->player_y * 32 - 8);
+		ft_transparent(game, game->wait_cat[game->current_frame / FRAMERATE % game->wait_frame], game->player_x * 32, game->player_y * 32 - 8);
 }
 

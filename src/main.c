@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:44:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/12 14:58:33 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/13 10:24:32 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,8 +66,10 @@ int		main(void)
 void	load_animations(t_game *game)
 {
 	load_textures(game);
-	load_wait_cat_anim(game);
-	load_move_cat_anim(game);
-	load_dead_cat_anim(game);
+	load_wait_cat(game);
+	load_move_cat(game);
+	load_dead_cat(game);
 	load_idle_bad(game);
+	load_move_bad(game);
+	load_attack_bad(game);
 }

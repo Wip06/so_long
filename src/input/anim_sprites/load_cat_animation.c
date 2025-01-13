@@ -12,7 +12,7 @@
 
 #include "../../../so_long.h"
 
-void    load_wait_cat_anim(t_game *game)
+void    load_wait_cat(t_game *game)
 {
 	int width;
 	int height;
@@ -30,10 +30,10 @@ void    load_wait_cat_anim(t_game *game)
 	if (!game->wait_cat[0] || !game->wait_cat[1] || !game->wait_cat[2] || !game->wait_cat[3] || !game->wait_cat[4] || !game->wait_cat[5] ||
 	!game->wait_cat[6])
    		printf("Error: Failed to load wait sprite\n");
-	game->total_wait_frame = 7;
+	game->wait_frame = 7;
 }
 
-void    load_move_cat_anim(t_game *game)
+void    load_move_cat(t_game *game)
 {
 	int width;
 	int height;
@@ -51,10 +51,10 @@ void    load_move_cat_anim(t_game *game)
 	if (!game->move_cat[0] || !game->move_cat[1] || !game->move_cat[2] || !game->move_cat[3] || !game->move_cat[4] || !game->move_cat[5] ||
 	!game->move_cat[6])
 		printf("Error: Failed to load move sprite\n");
-	game->total_move_frame = 7;
+	game->move_frame = 7;
 }
 
-void    load_dead_cat_anim(t_game *game)
+void    load_dead_cat(t_game *game)
 {
 	int width;
 	int height;
@@ -75,5 +75,5 @@ void    load_dead_cat_anim(t_game *game)
 	if (!game->dead_cat[0] || !game->dead_cat[1] || !game->dead_cat[2] || !game->dead_cat[3] || !game->dead_cat[4] || !game->dead_cat[5] ||
 !game->dead_cat[6] || !game->dead_cat[7] || !game->dead_cat[8] || !game->dead_cat[9])
 		printf("Error: Failed to load dead sprite\n");
-	game->total_death_frame = 10;
+	game->death_frame = 10;
 }
