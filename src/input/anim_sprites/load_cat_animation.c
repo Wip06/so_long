@@ -1,21 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   load_cat_animation.c                           :+:      :+:    :+:   */
+/*   load_cat_animation.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/22 09:31:59 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/07 11:53:59 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/14 10:49:41 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../so_long.h"
 
-void    load_wait_cat(t_game *game)
+void	load_wait_cat(t_game *game)
 {
-	int width;
-	int height;
+	int	width;
+	int	height;
 	
 	width = (int)game->width;
 	height = (int)game->height;
@@ -33,10 +33,10 @@ void    load_wait_cat(t_game *game)
 	game->wait_frame = 7;
 }
 
-void    load_move_cat(t_game *game)
+void	load_move_cat(t_game *game)
 {
-	int width;
-	int height;
+	int	width;
+	int	height;
 	
 	width = (int)game->width;
 	height = (int)game->height;
@@ -54,10 +54,10 @@ void    load_move_cat(t_game *game)
 	game->move_frame = 7;
 }
 
-void    load_dead_cat(t_game *game)
+void	load_dead_cat(t_game *game)
 {
-	int width;
-	int height;
+	int	width;
+	int	height;
 	
 	width = (int)game->width;
 	height = (int)game->height;
@@ -73,7 +73,7 @@ void    load_dead_cat(t_game *game)
 	game->dead_cat[9] = mlx_xpm_file_to_image(game->mlx, "assets/sprites/dead_cat/dead_cat10.xpm", &width, &height);
 
 	if (!game->dead_cat[0] || !game->dead_cat[1] || !game->dead_cat[2] || !game->dead_cat[3] || !game->dead_cat[4] || !game->dead_cat[5] ||
-!game->dead_cat[6] || !game->dead_cat[7] || !game->dead_cat[8] || !game->dead_cat[9])
+	 !game->dead_cat[6] || !game->dead_cat[7] || !game->dead_cat[8] || !game->dead_cat[9])
 		printf("Error: Failed to load dead sprite\n");
 	game->death_frame = 10;
 }

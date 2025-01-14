@@ -6,16 +6,16 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/21 23:12:03 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/09 10:08:35 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/14 10:54:22 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../so_long.h"
 
-void update_cam_pos(t_game *game)
+void	update_cam_pos(t_game *game)
 {
-	float diff_x;
-	float diff_y;
+	float	diff_x;
+	float	diff_y;
 	
 	diff_x = game->cam_target_x - game->cam_x;
 	diff_y = game->cam_target_y - game->cam_y;
@@ -23,10 +23,10 @@ void update_cam_pos(t_game *game)
 	game->cam_y += diff_y / 75.0;
 }
 
-void update_player_pos(t_game *game)
+void	update_player_pos(t_game *game)
 {
-	float diff_x;
-	float diff_y;
+	float	diff_x;
+	float	diff_y;
 	
 	diff_x = game->player_target_x - game->player_x;
 	diff_y = game->player_target_y - game->player_y;
@@ -34,7 +34,7 @@ void update_player_pos(t_game *game)
 	game->player_y += diff_y / 25.0;
 }
 
-int loop_hook(t_game *game)
+int	loop_hook(t_game *game)
 {
 	game->cam_target_x = game->player_target_x + 0.5;
 	game->cam_target_y = game->player_target_y + 0.5;

@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   key_hook.c                                   :+:      :+:    :+:   */
+/*   key_hook.c                     	                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,7 +12,7 @@
 
 #include "../../so_long.h"
 
-int key_press_hook(int key, t_game *game)
+int	key_press_hook(int key, t_game *game)
 {
 	if (key == 65362 && get_tile(game, game->player_target_x, game->player_target_y - 1) != '1')
 	{

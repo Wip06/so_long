@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/13 10:24:32 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/14 12:57:46 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,20 +35,20 @@
 
 typedef struct s_game
 {
-	void	*mlx;				// instance MLX
-	void	*win;				// fenetre MLX
+	void	*mlx;				// Instance MLX
+	void	*win;				// Fenetre MLX
 	void	*screen;			// Image dans lequel on affiche tout
 	char	**map;				// Map (2D)
-	size_t	width;				// largeur de la map
+	size_t	width;				// Largeur de la map
 	size_t	height;				// Hauteur de la map
 	float	cam_x;				// Position Horizontale de la cam
-	float	cam_y;				// position verticale de la cam
-	float	cam_target_x;		// direction de la cam horizontale
-	float	cam_target_y;		// direction de la cam verticale
+	float	cam_y;				// Position verticale de la cam
+	float	cam_target_x;		// Direction de la cam horizontale
+	float	cam_target_y;		// Direction de la cam verticale
 	float	player_x;			// Position horizontale player sur la map
 	float	player_y;			// Position verticale player sur la map
-	int 	scale;				// echelle de "zoom"
-	int	 	player_target_x;	// direction deplacement Horizontal
+	int 	scale;				// Echelle de "zoom"
+	int	 	player_target_x;	// Direction deplacement Horizontal
 	int		player_target_y;	// Direction deplacement Vertical
 	int		collect;			// Nb collectible (C)
 	int		exit_count;			// Nb de Sortie (E)
@@ -64,6 +64,7 @@ typedef struct s_game
 	void	*idle_bad[5];		// Animation attente enemi
 	void	*attack_bad[10];	// Animation attaque
 	void	*move_bad[8];		// Animation mouvement
+	t_img	*sea;				// Tile Ocean
 	int		current_frame;		// Frequence d'affichage
 	int		wait_frame;			// Nombre de sprite d'attente
 	int 	move_frame;			// Nombre de sprite de mouvement
@@ -73,7 +74,7 @@ typedef struct s_game
 	int		move_bad_frame;		// Nombre de sprite de deplacement bad
 	float	bad_x;				// Position horizontale enemi
 	float	bad_y;				// Position verticale enemi
-	int		bad_target_x;		// direction deplacement Horizontale enemi
+	int		bad_target_x;		// Direction deplacement Horizontale enemi
 	int		bad_target_y;		// Direction deplacement Verticale enemi
 }				t_game;
 
@@ -95,6 +96,7 @@ void	ft_put_raw_pixel(t_game *game, int x, int y, int color);
 void	ft_put_big_pixel(t_game *game, int x, int y, int color);
 void	ft_put_pixel(t_game *game, int x, int y, int color);
 void	ft_transparent(t_game *game, t_img *img, int x, int y);
+void	ft_rev_transparent(t_game *game, t_img *img, int x, int y);
 
 	// get_next_line
 char	*get_next_line(int fd);
@@ -136,6 +138,8 @@ void	load_animations(t_game *game);
 void	load_idle_bad(t_game *game);
 void	load_attack_bad(t_game *game);
 void    load_move_bad(t_game *game);
+
+void	load_sea(t_game *game);
 
 	//sprite_management
 //int    update_animation(void *param);

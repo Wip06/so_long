@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/09 11:19:46 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/14 13:58:24 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,17 +26,18 @@ void	init_game(t_game *game)
 	game->scale = 3;
 	game->player_target_x = 1;
 	game->player_target_y = 1;
-	game->player_x = game->cam_target_x;
-	game->player_y = game->cam_target_y;
+	game->player_x = game->player_target_x;
+	game->player_y = game->player_target_y;
 	game->moves = 0;
 	game->collect = 0;
 	game->exit_count = 0;
+	game->current_frame = 0;
 }
 
 int		load_textures(t_game *game)
 {
-	int width;
-	int height;
+	int	width;
+	int	height;
 	
 	width = 0;
 	height = 0;
@@ -55,19 +56,50 @@ int		load_textures(t_game *game)
 	return (1);
 }
 
-void	draw_map(t_game *game)
-{
-	size_t x;
-	size_t y;
-	int i = 0;
 
-	if (!game || !game->map || !game->mlx || !game->win)
-			return ;
-	while (i < WIDTH * HEIGHT)
+
+void	draw_background(t_game *game)
+{
+	int i;
+	int j;
+	float x;
+	float y;
+
+	i = 0;
+	while (i < WIDTH)
 	{
-		ft_put_raw_pixel(game, i % WIDTH, i / WIDTH, 0x0);
+		j = 0;
+		while (j < HEIGHT)
+		{
+			x = ((float)i - (WIDTH / 2)) / (game->scale) + (game->cam_x * 32);
+			y = ((float)j - (HEIGHT / 2)) / (game->scale) + (game->cam_y * 32);
+			if (x < 0 || y < 0 || x >= game->width * 32 || y >= game->height * 32)
+			{
+				x *= 4;
+				y *= 4;
+				x += cosf(((y + (game->current_frame / 1.0)) / 50.0)) * 20.0;
+				if (x < 0)
+					x = -x;
+				if (y < 0)
+					y = -y;
+				ft_put_raw_pixel(game, i, j, ((int*)game->sea->data)[((int)y % 96) * 96 + ((int)x % 96)]);
+			}
+			j++;
+		}
 		i++;
 	}
+}
+
+void	draw_map(t_game *game)
+{
+	size_t	x;
+	size_t	y;
+	int	i;
+	
+	i = 0;
+	if (!game || !game->map || !game->mlx || !game->win)
+			return ;
+	draw_background(game);
 	y = 0;
 	while (y < game->height)
 	{

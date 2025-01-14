@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 14:20:06 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/13 10:12:12 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/14 09:55:57 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,10 +52,10 @@ void	load_attack_bad(t_game *game)
 	game->attack_frame = 10;
 }
 
-void    load_move_bad(t_game *game)
+void	load_move_bad(t_game *game)
 {
-	int width;
-	int height;
+	int	width;
+	int	height;
 	
 	width = (int)game->width;
 	height = (int)game->height;
