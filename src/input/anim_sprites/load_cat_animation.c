@@ -6,11 +6,18 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/22 09:31:59 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/15 14:03:15 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/15 14:57:17 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../so_long.h"
+
+void	*load(t_game *game, char*path)
+{
+	int	no;
+
+	return (mlx_xpm_file_to_image(game->mlx, path, &no, &no));
+}
 
 void	load_wait_cat(t_game *game)
 {
@@ -26,13 +33,6 @@ void	load_wait_cat(t_game *game)
 		|| !game->wait_cat[6])
 		printf("Error: Failed to load wait sprite\n");
 	game->wait_frame = 7;
-}
-
-void	*load(t_game *game, char*path)
-{
-	int	no;
-
-	return (mlx_xpm_file_to_image(game->mlx, path, &no, &no));
 }
 
 void	load_move_cat(t_game *game)
