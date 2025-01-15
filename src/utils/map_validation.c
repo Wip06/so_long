@@ -6,13 +6,13 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/12 10:51:25 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/19 14:09:18 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/15 14:44:44 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../so_long.h"
 
-int		check_pos(t_game *game, int i, int j, int *player_found)
+int	check_pos(t_game *game, int i, int j, int *player_found)
 {
 	if (game->map[i][j] == 'P')
 	{
@@ -28,11 +28,11 @@ int		check_pos(t_game *game, int i, int j, int *player_found)
 		game->exit_count++;
 	return (1);
 }
-int		check_min_elements(t_game *game)
+int	check_min_elements(t_game *game)
 {
-	int		i;
-	int		j;
-	int		player_found;
+	int	i;
+	int	j;
+	int	player_found;
 
 	i = 0;
 	player_found = 0;
@@ -53,9 +53,9 @@ int		check_min_elements(t_game *game)
 	return (player_found && game->collect > 0 && game->exit_count > 0);
 }
 
-int		check_elements(char *line)
+int	check_elements(char *line)
 {
-	int		i;
+	int	i;
 
 	i = 0;
 	while (line[i])
@@ -69,10 +69,10 @@ int		check_elements(char *line)
 }
 
 
-int		check_borders(t_game *game)
+int	check_borders(t_game *game)
 {
-	size_t		i;
-	size_t		j;
+	size_t	i;
+	size_t	j;
 	
 	if (!game || !game->map || game->height <= 0 ||
 		 game->width <= 0 || game->map[0] == NULL)
@@ -94,9 +94,9 @@ int		check_borders(t_game *game)
 	return (1);
 }
 
-int		validate_map(t_game *game)
+int	validate_map(t_game *game)
 {
-	int		i;
+	int	i;
 	
 	i = 0;
 	if (!check_borders(game))

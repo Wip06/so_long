@@ -23,6 +23,7 @@ void	clear_tab(t_game *game, void **tab, int size)
 		i++;
 	}
 }
+
 int destroy_hook(t_game *game)
 {
 	//printf("AAAAAAA\n");

@@ -14,27 +14,29 @@
 
 int	key_press_hook(int key, t_game *game)
 {
-	if ((key == KEY_UP || key == KEY_W) && get_tile(game, game->player_target_x, game->player_target_y - 1) != '1')
+	if ((key == KEY_UP || key == KEY_W) && get_tile(game,
+			game->player_target_x, game->player_target_y - 1) != '1')
 	{
 		game->player_target_y--;
-		game->moves++;
+		printf("Moves : %d\n", ++game->moves);
 	}
-	if ((key == KEY_DN || key == KEY_S) && get_tile(game, game->player_target_x, game->player_target_y + 1) != '1')
+	if ((key == KEY_DN || key == KEY_S) && get_tile(game,
+			game->player_target_x, game->player_target_y + 1) != '1')
 	{
 		game->player_target_y++;
-		game->moves++;	
+		printf("Moves : %d\n", ++game->moves);
 	}
-	if ((key == KEY_A || key == KEY_LEFT) && get_tile(game, game->player_target_x - 1, game->player_target_y) != '1')
+	if ((key == KEY_A || key == KEY_LEFT) && get_tile(game,
+			game->player_target_x - 1, game->player_target_y) != '1')
 	{
 		game->player_target_x--;
-		game->moves++;	
+		printf("Moves : %d\n", ++game->moves);
 	}
-	if ((key == KEY_D || key == KEY_RIGHT) && get_tile(game, game->player_target_x + 1, game->player_target_y) != '1')
+	if ((key == KEY_D || key == KEY_RIGHT) && get_tile(game,
+			game->player_target_x + 1, game->player_target_y) != '1')
 	{
 		game->player_target_x++;
-		game->moves++;	
+		printf("Moves : %d\n", ++game->moves);
 	}
-	printf("Moves : %d\n", game->moves);
-	printf("random: %d\n", game->current_frame % 5);
 	return (0);
 }

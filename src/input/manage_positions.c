@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/21 23:12:03 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/15 13:04:42 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/15 14:37:29 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	update_cam_pos(t_game *game)
 {
 	float	diff_x;
 	float	diff_y;
-	
+
 	diff_x = game->cam_target_x - game->cam_x;
 	diff_y = game->cam_target_y - game->cam_y;
 	game->cam_x += diff_x / 75.0;
@@ -27,7 +27,7 @@ void	update_player_pos(t_game *game)
 {
 	float	diff_x;
 	float	diff_y;
-	
+
 	diff_x = game->player_target_x - game->player_x;
 	diff_y = game->player_target_y - game->player_y;
 	game->player_x += diff_x / 25.0;
@@ -44,14 +44,12 @@ int	loop_hook(t_game *game)
 	update_bad_pos(game);
 	draw_map(game);
 	game->current_frame++;
-	return 0;
+	return (0);
 }
 
-
-
-char get_tile(t_game *game, int x, int y)
+char	get_tile(t_game *game, int x, int y)
 {
 	if (x < 0 || x >= (int)game->width || y < 0 || y >= (int)game->height)
 		return ('1');
-	return game->map[y][x];
+	return (game->map[y][x]);
 }

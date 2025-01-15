@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/15 13:04:50 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/15 14:08:56 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,8 +151,6 @@ void	load_idle_bad(t_game *game);
 void	load_attack_bad(t_game *game);
 void    load_move_bad(t_game *game);
 
-	//sprite_management
-//int    update_animation(void *param);
 	// Exit_game
 void	exit_game(t_game *game);
 void	ft_clear(t_game *game);
@@ -164,6 +162,7 @@ int		destroy_hook(t_game	*game);
 	// Animations
 float	distance_to_target(t_game *game);
 void	draw_player(t_game *game);
+void *load(t_game *game, char*path);
 
 	//Enemy_bonus
 void	draw_bad(t_game *game);
