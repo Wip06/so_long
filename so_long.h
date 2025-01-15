@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/15 15:02:20 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/15 16:13:35 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -164,7 +164,7 @@ float	distance_to_target(t_game *game);
 void	draw_player(t_game *game);
 void *load(t_game *game, char*path);
 
-	//Enemy_bonus
+	//bad_bonus
 void	draw_bad(t_game *game);
 void	update_bad_pos(t_game *game);
 
