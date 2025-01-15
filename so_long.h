@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/14 12:57:46 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/15 13:04:50 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,17 @@
 
 # define WIDTH 720
 # define HEIGHT 480
-# define FRAMERATE 12
+# define RATE 12
+
+// KEY MANAGEMENT
+# define KEY_UP 65362
+# define KEY_DN 65364
+# define KEY_LEFT 65361
+# define KEY_RIGHT 65363
+# define KEY_W 119
+# define KEY_S 115
+# define KEY_A 97
+# define KEY_D 100
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
@@ -78,9 +88,9 @@ typedef struct s_game
 	int		bad_target_y;		// Direction deplacement Verticale enemi
 }				t_game;
 
-
+int	loop_hook(t_game *game);
 	// init_map
-char	**free_map(char **map);
+char	**free_map(t_game *game);
 int		process_map(char **map, char *line, t_game *game, size_t i);
 char	**allocate_map(void);
 char 	**read_map(int fd, t_game *game);
@@ -90,6 +100,8 @@ char	**load_map(const char *path, t_game *game);
 void	init_game(t_game *game);
 void	draw_map(t_game *game);
 int		load_textures(t_game *game);
+void	ft_moving_water(t_game *game, int i, int j);
+void	draw_background(t_game *game);
 
 	// put_pixel
 void	ft_put_raw_pixel(t_game *game, int x, int y, int color);
@@ -122,7 +134,6 @@ int		key_press_hook(int key, t_game *game);
 void	update_cam_pos(t_game *game);
 void	update_player_pos(t_game *game);
 int		loop_hook(t_game *game);
-int		destroy_hook(t_game	*game);
 char	get_tile(t_game *game, int x, int y);
 
 	// collect
@@ -133,20 +144,29 @@ void    load_wait_cat(t_game *game);
 void    load_move_cat(t_game *game);
 void    load_dead_cat(t_game *game);
 void	load_animations(t_game *game);
+void	load_sea(t_game *game);
 
 	// load_enemy_animation
 void	load_idle_bad(t_game *game);
 void	load_attack_bad(t_game *game);
 void    load_move_bad(t_game *game);
 
-void	load_sea(t_game *game);
-
 	//sprite_management
 //int    update_animation(void *param);
 	// Exit_game
 void	exit_game(t_game *game);
+void	ft_clear(t_game *game);
 
+	// Cleaning
+void	clear_tab(t_game *game, void **tab, int size);
+int		destroy_hook(t_game	*game);
+
+	// Animations
 float	distance_to_target(t_game *game);
 void	draw_player(t_game *game);
+
+	//Enemy_bonus
+void	draw_bad(t_game *game);
+void	update_bad_pos(t_game *game);
 
 #endif

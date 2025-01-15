@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 12:56:25 by ycandela          #+#    #+#             */
-/*   Updated: 2024/12/21 16:50:19 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/15 12:03:59 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ char	**read_map(int fd, t_game *game)
 	}
 	game->height = i;
 	if (i == 0 && map[i] != NULL)
-		return (free_map(map));
+		return (free_map(game));
 	return (map);
 }
 
@@ -82,20 +82,13 @@ char	**load_map(const char *path, t_game *game)
 	return (map);
 }
 
-char **free_map(char **map)
+char **free_map(t_game *game)
 {
 	size_t	i;
 	
-	if (!map)
-		return (NULL);
 	i = 0;
-	while (map && map[i])
-	{
-		free(map[i]);
-		map[i] = NULL;
-		i++;
-	}
-	free(map);
-	map = NULL;
+	while (i < game->height)
+		free(game->map[i++]);
+	free(game->map);
 	return (NULL);
 }

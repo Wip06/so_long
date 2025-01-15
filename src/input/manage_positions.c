@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/21 23:12:03 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/14 10:54:22 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/15 13:04:42 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,17 +41,13 @@ int	loop_hook(t_game *game)
 	collect_item(game);
 	update_cam_pos(game);
 	update_player_pos(game);
+	update_bad_pos(game);
 	draw_map(game);
 	game->current_frame++;
 	return 0;
 }
 
-int destroy_hook(t_game *game)
-{
-	//printf("AAAAAAA\n");
-	mlx_loop_end(game->mlx);
-	return 0;
-}
+
 
 char get_tile(t_game *game, int x, int y)
 {

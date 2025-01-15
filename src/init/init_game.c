@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/14 13:58:24 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/15 13:15:55 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,39 +56,42 @@ int		load_textures(t_game *game)
 	return (1);
 }
 
-
+void	ft_moving_water(t_game *game, int i, int j)
+{
+	float x;
+	float y;
+	
+	x = ((float)i - (WIDTH / 2)) / (game->scale) + (game->cam_x * 32);
+	y = ((float)j - (HEIGHT / 2)) / (game->scale) + (game->cam_y * 32);
+	if (x < 0 || y < 0 || x >= game->width * 32 || y >= game->height * 32)
+	{
+		x *= 4;
+		y *= 4;
+		x += cosf(((y + (game->current_frame / 1.0)) / 50.0)) * 20.0;
+		if (x < 0)
+			x = -x;
+		if (y < 0)
+			y = -y;
+		ft_put_raw_pixel(game, i, j, ((int*)game->sea->data)
+		[((int)y % 96) * 96 + ((int)x % 96)]);
+	}
+}
 
 void	draw_background(t_game *game)
 {
 	int i;
 	int j;
-	float x;
-	float y;
 
 	i = 0;
 	while (i < WIDTH)
 	{
 		j = 0;
 		while (j < HEIGHT)
-		{
-			x = ((float)i - (WIDTH / 2)) / (game->scale) + (game->cam_x * 32);
-			y = ((float)j - (HEIGHT / 2)) / (game->scale) + (game->cam_y * 32);
-			if (x < 0 || y < 0 || x >= game->width * 32 || y >= game->height * 32)
-			{
-				x *= 4;
-				y *= 4;
-				x += cosf(((y + (game->current_frame / 1.0)) / 50.0)) * 20.0;
-				if (x < 0)
-					x = -x;
-				if (y < 0)
-					y = -y;
-				ft_put_raw_pixel(game, i, j, ((int*)game->sea->data)[((int)y % 96) * 96 + ((int)x % 96)]);
-			}
-			j++;
-		}
+			ft_moving_water(game, i, j++);
 		i++;
 	}
 }
+
 
 void	draw_map(t_game *game)
 {

@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/22 09:31:59 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/14 10:49:41 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/15 12:10:24 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,4 +76,12 @@ void	load_dead_cat(t_game *game)
 	 !game->dead_cat[6] || !game->dead_cat[7] || !game->dead_cat[8] || !game->dead_cat[9])
 		printf("Error: Failed to load dead sprite\n");
 	game->death_frame = 10;
+}
+
+void	load_sea(t_game *game)
+{
+	int	width;
+	int	height;
+	
+	game->sea = mlx_xpm_file_to_image(game->mlx, "assets/sprites/tileset/sea.xpm", &width, &height);
 }

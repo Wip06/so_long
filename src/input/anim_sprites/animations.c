@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 11:10:47 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/14 12:58:31 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/15 13:05:32 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 float	distance_to_target(t_game *game)
 {
-	float diff_x;
-	float diff_y;
+	float	diff_x;
+	float	diff_y;
 	
 	diff_x = game->player_target_x - game->player_x;
 	diff_y = game->player_target_y - game->player_y;
@@ -25,26 +25,23 @@ float	distance_to_target(t_game *game)
 
 void	draw_player(t_game *game)
 {
-	float diff_x = game->player_target_x - game->player_x;
+	float	diff_x;
+	
+	diff_x = game->player_target_x - game->player_x;
 	if (diff_x > 0)
 	{
 		if (distance_to_target(game) > 0.10)
-			ft_transparent(game, game->move_cat[game->current_frame / FRAMERATE % game->move_frame], game->player_x * 32, game->player_y * 32 - 8);
+			ft_transparent(game, game->move_cat[game->current_frame / RATE % game->move_frame], game->player_x * 32, game->player_y * 32 - 8);
 		else 
-			ft_transparent(game, game->wait_cat[game->current_frame / FRAMERATE % game->wait_frame], game->player_x * 32, game->player_y * 32 - 8);
+			ft_transparent(game, game->wait_cat[game->current_frame / RATE % game->wait_frame], game->player_x * 32, game->player_y * 32 - 8);
 	}
 	else
 	{
 		if (distance_to_target(game) > 0.10)
-			ft_rev_transparent(game, game->move_cat[game->current_frame / FRAMERATE % game->move_frame], game->player_x * 32, game->player_y * 32 - 8);
+			ft_rev_transparent(game, game->move_cat[game->current_frame / RATE % game->move_frame], game->player_x * 32, game->player_y * 32 - 8);
 		else 
-			ft_rev_transparent(game, game->wait_cat[game->current_frame / FRAMERATE % game->wait_frame], game->player_x * 32, game->player_y * 32 - 8);
+			ft_rev_transparent(game, game->wait_cat[game->current_frame / RATE % game->wait_frame], game->player_x * 32, game->player_y * 32 - 8);
 	}
 }
-void	load_sea(t_game *game)
-{
-	int	width;
-	int	height;
-	
-	game->sea = mlx_xpm_file_to_image(game->mlx, "assets/sprites/tileset/sea.xpm", &width, &height);
-}
+
+
