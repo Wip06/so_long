@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/15 16:13:35 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/16 16:36:57 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include "mlx/mlx_int.h"
 # include <stdio.h>
 # include <stdlib.h>
+# include <stdarg.h>
 # include <unistd.h>
 # include <fcntl.h>
 # include <math.h>
@@ -119,6 +120,16 @@ char	*ft_new_left_str(char *left_str);
 char	*ft_read_to_left_str(int fd, char *left_str);
 
 size_t	ft_strlen(char *s);
+
+	// ft_printf
+int	ft_printf(const char *format, ...);
+int	ft_type(char c, va_list args);
+int	ft_putchar_fd(char c, int fd);
+int	ft_putptr_fd(unsigned long nb, int fd);
+int	ft_putstr_fd(char *s, int fd);
+int	ft_putnbr_fd(int n, int fd);
+int	ft_putunbr_fd(unsigned long n, int fd);
+int	ft_puthex_fd(unsigned long n, int fd, int maj);
 
 	// Map_validation
 int		check_min_elements(t_game *game);

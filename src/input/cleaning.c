@@ -24,9 +24,8 @@ void	clear_tab(t_game *game, void **tab, int size)
 	}
 }
 
-int destroy_hook(t_game *game)
+int	destroy_hook(t_game *game)
 {
-	//printf("AAAAAAA\n");
 	mlx_loop_end(game->mlx);
-	return 0;
+	return (0);
 }
