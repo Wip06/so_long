@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:44:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/16 15:03:35 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/16 16:39:29 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 // int handle_keypress(int keycode)
 // {
-//     printf("Touche pressée : %d\n", keycode);
+//     ft_printf("Touche pressée : %d\n", keycode);
 //     return (0);
 // }
 
@@ -26,12 +26,12 @@ int	main(void)
 	game.map = load_map("assets/maps/example_map.ber", &game);
 	if (!game.map || game.width <= 0 || game.height <= 0)
 	{
-		printf("Failed to load map\n");
+		ft_printf("Failed to load map\n");
 		return (1);
 	}
 	// if (!validate_map(&game))
-	// 	printf("QQQQQQQ");
-	//printf("Map loaded: width = %zu, height = %zu\n", game.width, game.height);
+	// 	ft_printf("QQQQQQQ");
+	//ft_printf("Map loaded: width = %zu, height = %zu\n", game.width, game.height);
 	game.mlx = mlx_init();
 	if (!game.mlx)
 		return (1);

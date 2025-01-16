@@ -18,25 +18,25 @@ int	key_press_hook(int key, t_game *game)
 			game->player_target_x, game->player_target_y - 1) != '1')
 	{
 		game->player_target_y--;
-		printf("Moves : %d\n", ++game->moves);
+		ft_printf("Moves : %d\n", ++game->moves, 1);
 	}
 	if ((key == KEY_DOWN || key == KEY_S) && get_tile(game,
 			game->player_target_x, game->player_target_y + 1) != '1')
 	{
 		game->player_target_y++;
-		printf("Moves : %d\n", ++game->moves);
+		ft_printf("Moves : %d\n", ++game->moves, 1);
 	}
 	if ((key == KEY_LEFT || key == KEY_A) && get_tile(game,
 			game->player_target_x - 1, game->player_target_y) != '1')
 	{
 		game->player_target_x--;
-		printf("Moves : %d\n", ++game->moves);
+		ft_printf("Moves : %d\n", ++game->moves, 1);
 	}
 	if ((key == KEY_RIGHT || key == KEY_D) && get_tile(game,
 			game->player_target_x + 1, game->player_target_y) != '1')
 	{
 		game->player_target_x++;
-		printf("Moves : %d\n", ++game->moves);
+		ft_printf("Moves : %d\n", ++game->moves, 1);
 	}
 	return (0);
 }

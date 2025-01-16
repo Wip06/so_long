@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 12:56:25 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/15 12:03:59 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/16 16:41:07 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ char	**read_map(int fd, t_game *game)
 			break ;
 		if (map[i][ft_strlen(map[i]) - 1] == '\n')
 			map[i][ft_strlen(map[i]) - 1] = '\0';
-		printf("%s\n", map[i]);
+		ft_printf("%s\n", map[i], 1);
 		i++;
 	}
 	game->height = i;

@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/22 09:31:59 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/15 14:57:17 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/16 16:41:43 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	load_wait_cat(t_game *game)
 	if (!game->wait_cat[0] || !game->wait_cat[1] || !game->wait_cat[2]
 		|| !game->wait_cat[3] || !game->wait_cat[4] || !game->wait_cat[5]
 		|| !game->wait_cat[6])
-		printf("Error: Failed to load wait sprite\n");
+		ft_printf("Error: Failed to load wait sprite\n", 1);
 	game->wait_frame = 7;
 }
 
@@ -47,7 +47,7 @@ void	load_move_cat(t_game *game)
 	if (!game->move_cat[0] || !game->move_cat[1] || !game->move_cat[2]
 		|| !game->move_cat[3] || !game->move_cat[4] || !game->move_cat[5]
 		|| !game->move_cat[6])
-		printf("Error: Failed to load move sprite\n");
+		ft_printf("Error: Failed to load move sprite\n", 1);
 	game->move_frame = 7;
 }
 
@@ -67,7 +67,7 @@ void	load_dead_cat(t_game *game)
 		|| !game->dead_cat[3] || !game->dead_cat[4] || !game->dead_cat[5]
 		|| !game->dead_cat[6] || !game->dead_cat[7] || !game->dead_cat[8]
 		|| !game->dead_cat[9])
-		printf("Error: Failed to load dead sprite\n");
+		ft_printf("Error: Failed to load dead sprite\n", 1);
 	game->death_frame = 10;
 }
 
@@ -75,5 +75,5 @@ void	load_sea(t_game *game)
 {
 	game->sea = load(game, "assets/sprites/tileset/sea.xpm");
 	if (!game->sea)
-		printf("Error: Failed to load sea tile\n");
+		ft_printf("Error: Failed to load sea tile\n", 1);
 }

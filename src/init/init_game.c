@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/15 14:53:04 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/16 16:46:00 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,16 +42,18 @@ int	load_textures(t_game *game)
 {
 	game->wall = load(game, "assets/sprites/tileset/big_rock.xpm");
 	if (!game->wall)
-		return (printf("Error: Failed to load wall texture\n"), 0);
+		return (ft_printf("Error: Failed to load wall texture\n", 1), 0);
 	game->collectible = load(game, "assets/sprites/tileset/collectible.xpm");
 	if (!game->collectible)
-		return (printf("Error: Failed to load collectible texture\n"), 0);
+		return (ft_printf("Error: Failed to load collectible texture\n",
+				1), 0);
 	game->floor = load(game, "assets/sprites/tileset/grass_flower.xpm");
 	if (!game->floor)
-		return (printf("Error: Failed to load floor texture\n"), 0);
+		return (ft_printf("Error: Failed to load floor texture\n", 1), 0);
 	game->exit = load(game, "assets/sprites/tileset/ladder_1.xpm");
 	if (!game->collectible)
-		return (printf("Error: Failed to load collectible texture\n"), 0);
+		return (ft_printf("Error: Failed to load collectible texture\n",
+				1), 0);
 	return (1);
 }
 
