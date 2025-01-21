@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/16 16:46:00 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/21 14:16:07 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,5 +119,6 @@ void	draw_map(t_game *game)
 	}
 	draw_player(game);
 	draw_bad(game);
+	move_bad(game);
 	mlx_put_image_to_window(game->mlx, game->win, game->screen, 0, 0);
 }

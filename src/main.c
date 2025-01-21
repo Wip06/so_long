@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:44:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/16 16:39:29 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/20 13:20:22 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ int	main(void)
 	t_game	game;
 	
 	init_game(&game);
+	srand(time(NULL));
 	game.map = load_map("assets/maps/example_map.ber", &game);
 	if (!game.map || game.width <= 0 || game.height <= 0)
 	{

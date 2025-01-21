@@ -38,5 +38,8 @@ int	key_press_hook(int key, t_game *game)
 		game->player_target_x++;
 		ft_printf("Moves : %d\n", ++game->moves, 1);
 	}
+	if (key == ESC)
+		destroy_hook(game);
 	return (0);
 }
+

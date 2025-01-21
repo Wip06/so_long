@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/16 16:36:57 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/21 15:10:09 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 # include <unistd.h>
 # include <fcntl.h>
 # include <math.h>
+# include <time.h>
 
 # define WIDTH 720
 # define HEIGHT 480
@@ -35,6 +36,7 @@
 # define KEY_S 115
 # define KEY_A 97
 # define KEY_D 100
+# define ESC 65307
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
@@ -173,10 +175,18 @@ int		destroy_hook(t_game	*game);
 	// Animations
 float	distance_to_target(t_game *game);
 void	draw_player(t_game *game);
-void *load(t_game *game, char*path);
+void	*load(t_game *game, char*path);
+void	cat_orientation(t_game *game);
+void	cat_rev_orientation(t_game *game);
+void	cat_death_moment(t_game *game);
 
 	//bad_bonus
 void	draw_bad(t_game *game);
 void	update_bad_pos(t_game *game);
-
+float	distance_to_target_bad(t_game *game);
+void	move_bad(t_game *game);
+int		death_moment(t_game *game);
+void	bad_orientation(t_game *game);
+void	bad_rev_orientation(t_game *game);
+void	bad_death_moment(t_game *game);
 #endif
