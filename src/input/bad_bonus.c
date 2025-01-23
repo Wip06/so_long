@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:12:37 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/23 13:19:07 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:48:10 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ void	move_bad(t_game *game)
 	if (game->curr_death != 0)
 		return ;
 	direction = rand() % 4;
-	if (game->current_frame % 80 == 0)
+	if (game->current_frame % 100 == 0)
 	{
 		if ((direction == 0) && (get_tile(game, game->bad_target_x,
 			game->bad_target_y - 1) != '1'))

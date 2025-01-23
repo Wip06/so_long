@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/23 15:21:35 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/23 16:21:34 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ typedef struct s_game
 	void	*idle_bad[5];		// Animation attente enemi
 	void	*attack_bad[10];	// Animation attaque
 	void	*move_bad[8];		// Animation mouvement
-	int		curr_death;			//
+	int		curr_death;
 	t_img	*sea;				// Tile Ocean
 	int		current_frame;		// Frequence d'affichage
 	int		wait_frame;			// Nombre de sprite d'attente
