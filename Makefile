@@ -3,9 +3,10 @@ CC = cc
 CFLAGS = -Wall -Werror -Wextra -g -fsanitize=address
 
 SRCS = src/main.c src/init/init_map.c src/init/init_game.c src/utils/get_next_line_bonus.c src/utils/get_next_line_utils_bonus.c \
-		src/utils/map_validation.c src/input/put_pixel.c src/input/key_hook.c src/input/manage_positions.c src/input/collect.c \
+		src/utils/map_validation.c src/input/put_pixel.c src/input/key_hook.c src/input/manage_player_positions.c src/input/collect.c \
 		src/input/anim_sprites/load_cat_animation.c src/input/exit_game.c src/input/anim_sprites/animations.c \
-		src/input/anim_sprites/load_enemy_animation.c src/input/bad_bonus.c src/input/cleaning.c src/utils/ft_printf.c src/utils/ft_printf_utils.c 
+		src/input/anim_sprites/load_enemy_animation.c src/input/bad_bonus.c src/input/cleaning.c src/utils/ft_printf.c src/utils/ft_printf_utils.c \
+		src/check/map_path_check.c src/input/bonus.c src/utils/utils.c
 
 OBJS = $(SRCS:.c=.o)
 
@@ -26,6 +27,10 @@ all:	$(NAME)
 $(NAME):	$(OBJS) $(MLX)
 		$(CC) $(CFLAGS) -o $@ $^ $(MLX) $(LIBS)
 
+bonus: CFLAGS += -D BONUS
+bonus:		$(OBJS) $(MLX)
+	$(CC) $(CFLAGS) -o $(NAME) $^ $(MLX) $(LIBS)
+		
 %.o:	%.c
 			$(CC) $(CFLAGS) -c $< -o $@
 clean:
@@ -42,4 +47,7 @@ run: re
 	#valgrind --leak-check=full --show-leak-kinds=all 
 	./so_long
 
-.PHONY:	all clean fclean re run
+brun: fclean bonus
+	./so_long
+	
+.PHONY:	all clean fclean re run bonus

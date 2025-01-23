@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/21 23:12:03 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/15 15:01:15 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/23 14:41:20 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,13 @@ int	loop_hook(t_game *game)
 	collect_item(game);
 	update_cam_pos(game);
 	update_player_pos(game);
+	#ifdef BONUS
 	update_bad_pos(game);
+	#endif
 	draw_map(game);
+	#ifdef BONUS
+	draw_move_count(game);
+	#endif
 	game->current_frame++;
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/21 15:10:09 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:21:35 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,9 @@
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
+# endif
+
+# ifdef BONUS
 # endif
 
 # ifndef MAX_FD
@@ -77,6 +80,7 @@ typedef struct s_game
 	void	*idle_bad[5];		// Animation attente enemi
 	void	*attack_bad[10];	// Animation attaque
 	void	*move_bad[8];		// Animation mouvement
+	int		curr_death;			//
 	t_img	*sea;				// Tile Ocean
 	int		current_frame;		// Frequence d'affichage
 	int		wait_frame;			// Nombre de sprite d'attente
@@ -91,7 +95,10 @@ typedef struct s_game
 	int		bad_target_y;		// Direction deplacement Verticale enemi
 }				t_game;
 
-int	loop_hook(t_game *game);
+int		loop_hook(t_game *game);
+void	draw_move_count(t_game *game);
+char	*ft_strdup(char *s1);
+
 	// init_map
 char	**free_map(t_game *game);
 int		process_map(char **map, char *line, t_game *game, size_t i);
@@ -105,6 +112,7 @@ void	draw_map(t_game *game);
 int		load_textures(t_game *game);
 void	ft_moving_water(t_game *game, int i, int j);
 void	draw_background(t_game *game);
+void	print_things(t_game *game);
 
 	// put_pixel
 void	ft_put_raw_pixel(t_game *game, int x, int y, int color);
@@ -120,6 +128,8 @@ char	*ft_strjoin(char *left_str, char *buff);
 char	*ft_get_line(char *left_str);
 char	*ft_new_left_str(char *left_str);
 char	*ft_read_to_left_str(int fd, char *left_str);
+size_t	ft_count_size(int n);
+char	*ft_itoa(int n);
 
 size_t	ft_strlen(char *s);
 
@@ -140,10 +150,17 @@ int		check_elements(char *line);
 int		validate_map(t_game *game);
 int		check_pos(t_game *game, int i, int j, int *player_found);
 
+	// Map path check
+void	ft_close_x_fill(t_game *game, char *access_map, int i, int *flag);
+void	ft_close_y_fill(t_game *game, char *access_map, int i, int *flag);
+void	ft_flood_fill(t_game *game, char *access_map);
+int		ft_map_path_check(t_game *game);
+
 	// key_hook
 int		key_press_hook(int key, t_game *game);
+int		move(int key, t_game *game);
 
-	// manage_positions
+	// manage_player_positions
 void	update_cam_pos(t_game *game);
 void	update_player_pos(t_game *game);
 int		loop_hook(t_game *game);

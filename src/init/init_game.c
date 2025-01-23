@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/21 14:16:07 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:15:08 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ void	init_game(t_game *game)
 	game->bad_target_y = 3;
 	game->bad_x = game->bad_target_x;
 	game->bad_y = game->bad_target_x;
+	game->curr_death = 0;
 }
 
 int	load_textures(t_game *game)
@@ -93,12 +94,11 @@ void	draw_background(t_game *game)
 	}
 }
 
-void	draw_map(t_game *game)
+void	print_things(t_game *game)
 {
 	size_t	x;
 	size_t	y;
-
-	draw_background(game);
+	
 	y = 0;
 	while (y < game->height)
 	{
@@ -108,17 +108,29 @@ void	draw_map(t_game *game)
 			ft_transparent(game, game->floor, x * 32, y * 32);
 			if (game->map[y][x] == '1')
 				ft_transparent(game, game->wall, x * 32, y * 32);
-			else if (game->map[y][x] == 'C')
-				ft_transparent(game, game->collectible, x * 32 + 8,
-					y * 32 + 8);
+			else if (game->map[y][x] == 'C' || game->map[y][x] < '0')
+			{
+				ft_transparent(game, game->collectible, x * 32 + 8, y * 32 + 8);
+				if (game->map[y][x] < '0')
+					game->map[y][x]++;
+			}
 			else if (game->map[y][x] == 'E')
 				ft_transparent(game, game->exit, x * 32 + 8, y * 32);
 			x++;
 		}
 		y++;
 	}
+}
+
+
+void	draw_map(t_game *game)
+{
+	draw_background(game);
+	print_things(game);
 	draw_player(game);
+	#ifdef BONUS
 	draw_bad(game);
 	move_bad(game);
+	#endif
 	mlx_put_image_to_window(game->mlx, game->win, game->screen, 0, 0);
 }
