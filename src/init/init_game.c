@@ -6,11 +6,12 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/24 12:53:51 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/24 17:47:18 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../so_long.h"
+#ifndef BONUS
 
 void	init_game(t_game *game)
 {
@@ -66,21 +67,7 @@ void	ft_moving_water(t_game *game, int i, int j)
 	x = ((float)i - (WIDTH / 2)) / (game->scale) + (game->cam_x * 32);
 	y = ((float)j - (HEIGHT / 2)) / (game->scale) + (game->cam_y * 32);
 	if (x < 0 || y < 0 || x >= game->width * 32 || y >= game->height * 32)
-	{
-		#ifdef BONUS
-		x *= 4;
-		y *= 4;
-		x += cosf(((y + (game->current_frame / 1.0)) / 50.0)) * 20.0;
-		if (x < 0)
-			x = -x;
-		if (y < 0)
-			y = -y;
-		ft_put_raw_pixel(game, i, j, ((int *)game->sea->data)
-			[((int)y % 96) * 96 + ((int)x % 96)]);
-		#else
 		ft_put_raw_pixel(game, i, j, 0);
-		#endif
-	}
 }
 
 void	draw_background(t_game *game)
@@ -114,7 +101,8 @@ void	print_things(t_game *game)
 				ft_transparent(game, game->wall, x * 32, y * 32);
 			else if (game->map[y][x] == 'C' || game->map[y][x] < '0')
 			{
-				ft_transparent(game, game->collectible, x * 32 + 8, y * 32 + 8);
+				ft_transparent(game, game->collectible, x * 32 + 8,
+					y * 32 + 8);
 				if (game->map[y][x] < '0')
 					game->map[y][x]++;
 			}
@@ -126,15 +114,11 @@ void	print_things(t_game *game)
 	}
 }
 
-
 void	draw_map(t_game *game)
 {
 	draw_background(game);
 	print_things(game);
 	draw_player(game);
-	#ifdef BONUS
-	draw_bad(game);
-	move_bad(game);
-	#endif
 	mlx_put_image_to_window(game->mlx, game->win, game->screen, 0, 0);
 }
+#endif

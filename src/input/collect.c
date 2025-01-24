@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/22 00:26:30 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/24 12:46:30 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/24 17:44:23 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	collect_item(t_game *game)
 {
 	char *message;
 
-	message = "You need to collect more fish !";
+	message = "YOU NEED TO COLLECT MORE FISH !";
 	if (game->map[game->player_target_y][game->player_target_x] == 'C')
 	{
 		game->map[game->player_target_y][game->player_target_x] = 24;
@@ -45,8 +45,8 @@ void	collect_item(t_game *game)
 	}
 	if (game->map[game->player_target_y][game->player_target_x] == 'E' && check_collectible(game) == 1)
 	{
-		mlx_string_put(game->mlx, game->win, 280, 200, 0x0, message);
-		mlx_string_put(game->mlx, game->win, 281, 201, 0xFFFFFF, message);
+		mlx_string_put(game->mlx, game->win, 280, 200, 0xFFFFFF, message);
+		mlx_string_put(game->mlx, game->win, 281, 201, 0x0, message);
 		ft_printf("You need to collect more fish\n");
 		return ;
 	}
