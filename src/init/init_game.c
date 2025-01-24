@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/23 15:41:02 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/24 12:53:51 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,7 @@ void	ft_moving_water(t_game *game, int i, int j)
 	y = ((float)j - (HEIGHT / 2)) / (game->scale) + (game->cam_y * 32);
 	if (x < 0 || y < 0 || x >= game->width * 32 || y >= game->height * 32)
 	{
+		#ifdef BONUS
 		x *= 4;
 		y *= 4;
 		x += cosf(((y + (game->current_frame / 1.0)) / 50.0)) * 20.0;
@@ -75,7 +76,10 @@ void	ft_moving_water(t_game *game, int i, int j)
 		if (y < 0)
 			y = -y;
 		ft_put_raw_pixel(game, i, j, ((int *)game->sea->data)
-		[((int)y % 96) * 96 + ((int)x % 96)]);
+			[((int)y % 96) * 96 + ((int)x % 96)]);
+		#else
+		ft_put_raw_pixel(game, i, j, 0);
+		#endif
 	}
 }
 

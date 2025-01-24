@@ -6,7 +6,7 @@ SRCS = src/main.c src/init/init_map.c src/init/init_game.c src/utils/get_next_li
 		src/utils/map_validation.c src/input/put_pixel.c src/input/key_hook.c src/input/manage_player_positions.c src/input/collect.c \
 		src/input/anim_sprites/load_cat_animation.c src/input/exit_game.c src/input/anim_sprites/animations.c \
 		src/input/anim_sprites/load_enemy_animation.c src/input/bad_bonus.c src/input/cleaning.c src/utils/ft_printf.c src/utils/ft_printf_utils.c \
-		src/check/map_path_check.c src/input/bonus.c src/utils/utils.c src/check/map_element_check.c
+		src/check/map_path_check.c src/input/bonus.c src/utils/utils.c src/check/map_element_check.c src/input/manage_player_positions_bonus.c
 
 OBJS = $(SRCS:.c=.o)
 

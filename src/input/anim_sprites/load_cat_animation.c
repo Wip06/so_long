@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/22 09:31:59 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/23 15:17:48 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/24 12:49:12 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,3 +77,4 @@ void	load_sea(t_game *game)
 	if (!game->sea)
 		ft_printf("Error: Failed to load sea tile\n", 1);
 }
+
