@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 11:10:47 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/24 13:28:59 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/27 11:12:31 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,22 +38,23 @@ void	cat_orientation(t_game *game)
 {
 	if (distance_to_target(game) > 0.10)
 		ft_transparent(game, game->move_cat[game->current_frame / RATE
-				% game->move_frame], game->player_x * 32,
-				game->player_y * 32 - 8);
+			% game->move_frame], game->player_x * 32,
+			game->player_y * 32 - 8);
 	else
 		ft_transparent(game, game->wait_cat[game->current_frame / RATE
-				% game->wait_frame], game->player_x * 32,
-				game->player_y * 32 - 8);
+			% game->wait_frame], game->player_x * 32,
+			game->player_y * 32 - 8);
 }
+
 void	cat_rev_orientation(t_game *game)
 {
 	if (distance_to_target(game) > 0.10)
-			ft_rev_transparent(game, game->move_cat[game->current_frame / RATE
-				% game->move_frame], game->player_x * 32,
-				game->player_y * 32 - 8);
+		ft_rev_transparent(game, game->move_cat[game->current_frame / RATE
+			% game->move_frame], game->player_x * 32,
+			game->player_y * 32 - 8);
 	else
-			ft_rev_transparent(game, game->wait_cat[game->current_frame / RATE
-				% game->wait_frame], game->player_x * 32,
-				game->player_y * 32 - 8);
+		ft_rev_transparent(game, game->wait_cat[game->current_frame / RATE
+			% game->wait_frame], game->player_x * 32,
+			game->player_y * 32 - 8);
 }
 #endif

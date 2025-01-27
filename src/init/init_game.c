@@ -6,39 +6,12 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/24 17:47:18 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/27 11:18:45 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../so_long.h"
 #ifndef BONUS
-
-void	init_game(t_game *game)
-{
-	game->mlx = NULL;
-	game->win = NULL;
-	game->map = NULL;
-	game->width = 0;
-	game->height = 0;
-	game->cam_x = 0.0;
-	game->cam_y = 0.0;
-	game->cam_target_x = 3.0;
-	game->cam_target_y = 4.0;
-	game->scale = 3;
-	game->player_target_x = 1;
-	game->player_target_y = 1;
-	game->player_x = game->player_target_x;
-	game->player_y = game->player_target_y;
-	game->moves = 0;
-	game->collect = 0;
-	game->exit_count = 0;
-	game->current_frame = 0;
-	game->bad_target_x = 3;
-	game->bad_target_y = 3;
-	game->bad_x = game->bad_target_x;
-	game->bad_y = game->bad_target_x;
-	game->curr_death = 0;
-}
 
 int	load_textures(t_game *game)
 {
@@ -89,7 +62,7 @@ void	print_things(t_game *game)
 {
 	size_t	x;
 	size_t	y;
-	
+
 	y = 0;
 	while (y < game->height)
 	{

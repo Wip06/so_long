@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/23 16:21:34 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/27 12:47:49 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,11 +93,16 @@ typedef struct s_game
 	float	bad_y;				// Position verticale enemi
 	int		bad_target_x;		// Direction deplacement Horizontale enemi
 	int		bad_target_y;		// Direction deplacement Verticale enemi
+	void	*to_check;
 }				t_game;
 
 int		loop_hook(t_game *game);
 void	draw_move_count(t_game *game);
 char	*ft_strdup(char *s1);
+int	ft_obj_check(t_game *to_check);
+int	ft_form_check(char *path, t_game *game);
+int	ft_wall_check(t_game *to_check);
+int	ft_map(t_game *game, char *path);
 
 	// init_map
 char	**free_map(t_game *game);

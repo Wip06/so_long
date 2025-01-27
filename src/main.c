@@ -6,22 +6,17 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:44:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/23 15:03:52 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/27 12:49:20 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../so_long.h"
 
-// int handle_keypress(int keycode)
-// {
-//     ft_printf("Touche pressée : %d\n", keycode);
-//     return (0);
-// }
-
-int	main(void)
+int	main(int ac, char **av)
 {
 	t_game	game;
 	
+	(void)ac;
 	init_game(&game);
 	srand(time(NULL));
 	game.map = load_map("assets/maps/example_map.ber", &game);
@@ -30,9 +25,11 @@ int	main(void)
 		ft_printf("Failed to load map\n");
 		return (1);
 	}
-	// if (!validate_map(&game))
+	// if (ft_map(game.map, av[1]) < 0)
+	// 	return (ft_printf("Map error"), 1);
+	// // if (!validate_map(&game))
 	// 	ft_printf("QQQQQQQ");
-	//ft_printf("Map loaded: width = %zu, height = %zu\n", game.width, game.height);
+	// ft_printf("Map loaded: width = %zu, height = %zu\n", game.width, game.height);
 	game.mlx = mlx_init();
 	if (!game.mlx)
 		return (1);
@@ -68,3 +65,32 @@ void	load_animations(t_game *game)
 	load_attack_bad(game);
 	load_sea(game);
 }
+#ifndef BONUS
+
+void	init_game(t_game *game)
+{
+	game->mlx = NULL;
+	game->win = NULL;
+	game->map = NULL;
+	game->width = 0;
+	game->height = 0;
+	game->cam_x = 0.0;
+	game->cam_y = 0.0;
+	game->cam_target_x = 3.0;
+	game->cam_target_y = 4.0;
+	game->scale = 3;
+	game->player_target_x = 1;
+	game->player_target_y = 1;
+	game->player_x = game->player_target_x;
+	game->player_y = game->player_target_y;
+	game->moves = 0;
+	game->collect = 0;
+	game->exit_count = 0;
+	game->current_frame = 0;
+	game->bad_target_x = 3;
+	game->bad_target_y = 3;
+	game->bad_x = game->bad_target_x;
+	game->bad_y = game->bad_target_x;
+	game->curr_death = 0;
+}
+#endif

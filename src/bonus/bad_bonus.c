@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:12:37 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/24 12:44:19 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/27 11:08:02 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@ void	draw_bad(t_game *game)
 	float	diff_x;
 
 	diff_x = game->bad_target_x - game->bad_x;
-	if ((game->player_target_x == game->bad_target_x) &&
-		(game->player_target_y == game->bad_target_y))
+	if ((game->player_target_x == game->bad_target_x)
+		&& (game->player_target_y == game->bad_target_y))
 		bad_death_moment(game);
 	else if (diff_x > 0)
 		bad_orientation(game);
@@ -29,8 +29,8 @@ void	draw_bad(t_game *game)
 
 void	update_bad_pos(t_game *game)
 {
-	float tar_x;
-	float tar_y;
+	float	tar_x;
+	float	tar_y;
 	float	diff_x;
 	float	diff_y;
 
@@ -53,71 +53,49 @@ void	update_bad_pos(t_game *game)
 void	move_bad(t_game *game)
 {
 	int	direction;
-	
+
 	if (game->curr_death != 0)
 		return ;
 	direction = rand() % 4;
 	if (game->current_frame % 80 == 0)
 	{
 		if ((direction == 0) && (get_tile(game, game->bad_target_x,
-			game->bad_target_y - 1) != '1'))
+					game->bad_target_y - 1) != '1'))
 			game->bad_target_y--;
 		else if ((direction == 1) && (get_tile(game, game->bad_target_x,
-			game->bad_target_y + 1) != '1'))
+					game->bad_target_y + 1) != '1'))
 			game->bad_target_y++;
 		else if ((direction == 2) && (get_tile(game, game->bad_target_x - 1,
-			game->bad_target_y) != '1'))
+					game->bad_target_y) != '1'))
 			game->bad_target_x--;
 		else if ((direction == 3) && (get_tile(game, game->bad_target_x + 1,
-			game->bad_target_y) != '1'))
+					game->bad_target_y) != '1'))
 			game->bad_target_x++;
 	}
-}
-
-float	distance_to_target_bad(t_game *game)
-{
-	float	diff_x;
-	float	diff_y;
-
-	diff_x = game->bad_target_x - game->bad_x;
-	diff_y = game->bad_target_y - game->bad_y;
-	return (sqrtf(diff_x * diff_x + diff_y * diff_y));
 }
 
 void	bad_orientation(t_game *game)
 {
 	if (distance_to_target_bad(game) > 0.10)
 		ft_rev_transparent(game, game->move_bad[game->current_frame / RATE
-				% game->move_bad_frame],
-				game->bad_x * 32, game->bad_y * 32 - 8);
+			% game->move_bad_frame],
+			game->bad_x * 32, game->bad_y * 32 - 8);
 	else
 		ft_rev_transparent(game, game->idle_bad[game->current_frame / RATE
-				% game->idle_frame], game->bad_x * 32,
-				game->bad_y * 32 - 8);
+			% game->idle_frame], game->bad_x * 32,
+			game->bad_y * 32 - 8);
 }
 
 void	bad_rev_orientation(t_game *game)
 {
 	if (distance_to_target_bad(game) > 0.10)
 		ft_transparent(game, game->move_bad[game->current_frame / RATE
-				% game->move_bad_frame], game->bad_x * 32,
-				game->bad_y * 32 - 8);
+			% game->move_bad_frame], game->bad_x * 32,
+			game->bad_y * 32 - 8);
 	else
 		ft_transparent(game, game->idle_bad[game->current_frame / RATE
-				% game->idle_frame], game->bad_x * 32,
-				game->bad_y * 32 - 8);
+			% game->idle_frame], game->bad_x * 32,
+			game->bad_y * 32 - 8);
 }
 
-void	bad_death_moment(t_game *game)
-{
-	float diff_x;
-	
-	diff_x = game->bad_target_x - game->bad_x;
-	if (diff_x > 0)
-		ft_rev_transparent(game, game->attack_bad[game->curr_death / RATE
-			% game->attack_frame], game->bad_x * 32, game->bad_y * 32 - 8);
-	else
-		ft_transparent(game, game->attack_bad[game->curr_death / RATE
-			% game->attack_frame], game->bad_x * 32, game->bad_y * 32 - 8);
-}
 #endif

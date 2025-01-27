@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/24 17:47:56 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/27 11:00:41 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	init_game(t_game *game)
 	game->player_target_x = 1;
 	game->player_target_y = 1;
 	game->player_x = game->player_target_x;
-	game->player_y = game->player_target_y;Moves
+	game->player_y = game->player_target_y;
 	game->moves = 0;
 	game->collect = 0;
 	game->exit_count = 0;
@@ -49,7 +49,7 @@ int	load_textures(t_game *game)
 	if (!game->collectible)
 		return (ft_printf("Error: Failed to load collectible texture\n",
 				1), 0);
-	game->floor = load(game, "assets/sprites/tileset/grass_flowMoveser.xpm");
+	game->floor = load(game, "assets/sprites/tileset/grass_flower.xpm");
 	if (!game->floor)
 		return (ft_printf("Error: Failed to load floor texture\n", 1), 0);
 	game->exit = load(game, "assets/sprites/tileset/ladder_1.xpm");
@@ -57,27 +57,6 @@ int	load_textures(t_game *game)
 		return (ft_printf("Error: Failed to load collectible texture\n",
 				1), 0);
 	return (1);
-}
-
-void	ft_moving_water(t_game *game, int i, int j)
-{
-	float	x;
-	float	y;
-
-	x = ((float)i - (WIDTH / 2)) / (game->scale) + (game->cam_x * 32);
-	y = ((float)j - (HEIGHT / 2)) / (game->scale) + (game->cam_y * 32);
-	if (x < 0 || y < 0 || x >= game->width * 32 || y >= game->height * 32)
-	{
-		x *= 4;
-		y *= 4;
-		x += cosf(((y + (game->current_frame / 1.0)) / 50.0)) * 20.0;
-		if (x < 0)
-			x = -x;
-		if (y < 0)
-			y = -y;
-		ft_put_raw_pixel(game, i, j, ((int *)game->sea->data)
-			[((int)y % 96) * 96 + ((int)x % 96)]);
-	}
 }
 
 void	draw_background(t_game *game)
@@ -99,7 +78,7 @@ void	print_things(t_game *game)
 {
 	size_t	x;
 	size_t	y;
-	
+
 	y = 0;
 	while (y < game->height)
 	{

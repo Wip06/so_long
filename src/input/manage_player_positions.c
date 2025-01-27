@@ -6,12 +6,11 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/21 23:12:03 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/24 13:48:47 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/27 11:14:43 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../so_long.h"
-
 #ifndef BONUS
 
 void	update_cam_pos(t_game *game)
@@ -28,10 +27,11 @@ void	update_player_pos(t_game *game)
 	diff_x = game->player_target_x - game->player_x;
 	diff_y = game->player_target_y - game->player_y;
 	if (diff_x < 0.1 && diff_x > -0.1 && diff_y < 0.1 && diff_y > -0.1)
-		return;
+		return ;
 	game->player_x += diff_x / 1.0001;
 	game->player_y += diff_y / 1.0001;
 }
+
 int	loop_hook(t_game *game)
 {
 	game->cam_target_x = game->player_target_x + 0.5;

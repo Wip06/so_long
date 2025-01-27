@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/22 09:31:59 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/24 18:00:17 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/27 11:12:50 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	*load(t_game *game, char*path)
 }
 
 void	load_wait_cat(t_game *game)
-{ 
+{
 	game->wait_cat[0] = load(game, "assets/sprites/wait_cat/wait_cat1.xpm");
 	game->wait_cat[1] = load(game, "assets/sprites/wait_cat/wait_cat2.xpm");
 	game->wait_cat[2] = load(game, "assets/sprites/wait_cat/wait_cat3.xpm");
@@ -77,4 +77,3 @@ void	load_sea(t_game *game)
 	if (!game->sea)
 		ft_printf("Error: Failed to load sea tile\n", 1);
 }
-

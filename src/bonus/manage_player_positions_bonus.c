@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   manage_player_positions_bonus copy.c               :+:      :+:    :+:   */
+/*   manage_player_positions_bonus.c                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/21 23:12:03 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/24 13:09:53 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/27 11:09:39 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	update_cam_pos(t_game *game)
 {
 	float	diff_x;
 	float	diff_y;
-	
+
 	diff_x = game->cam_target_x - game->cam_x;
 	diff_y = game->cam_target_y - game->cam_y;
 	game->cam_x += diff_x / 75.0;
@@ -51,4 +51,3 @@ int	loop_hook(t_game *game)
 }
 
 #endif
-
