@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:44:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/27 12:49:20 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/27 15:38:10 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,17 +19,17 @@ int	main(int ac, char **av)
 	(void)ac;
 	init_game(&game);
 	srand(time(NULL));
-	game.map = load_map("assets/maps/example_map.ber", &game);
-	if (!game.map || game.width <= 0 || game.height <= 0)
+//	game.map = load_map("assets/maps/example_map.ber", &game);
+	if (ft_map(&game, av[1]) < 0)
+		return (ft_printf("Map error"), 1);
+	if (!game.map)
 	{
 		ft_printf("Failed to load map\n");
 		return (1);
 	}
-	// if (ft_map(game.map, av[1]) < 0)
-	// 	return (ft_printf("Map error"), 1);
 	// // if (!validate_map(&game))
 	// 	ft_printf("QQQQQQQ");
-	// ft_printf("Map loaded: width = %zu, height = %zu\n", game.width, game.height);
+	ft_printf("Map loaded: width = %zu, height = %zu\n", game.width, game.height);
 	game.mlx = mlx_init();
 	if (!game.mlx)
 		return (1);

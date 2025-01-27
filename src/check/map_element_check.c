@@ -6,105 +6,113 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 16:17:56 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/27 12:14:51 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/27 15:16:22 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-// #include "../../so_long.h"
+#include "../../so_long.h"
 
-// static int	valid_obj_check(t_game *to_check)
-// {
-// 	int	x;
-// 	int	y;
+static int	valid_obj_check(t_game *game)
+{
+	size_t	x;
+	size_t	y;
 
-// 	y = -1;
-// 	while (++y < to_check->height)
-// 	{
-// 		x = -1;
-// 		while (++x < to_check->width)
-// 		{
-// 			if (to_check->map[y][x] != 'C' && to_check->map[y][x] != 'P'
-// 				&& to_check->map[y][x] != 'E' && to_check->map[y][x] != '1'
-// 				&& to_check->map[y][x] != '0')
-// 				return (ft_printf("Map error"), 1);
-// 		}
-// 	}
-// 	return (1);
-// }
+	y = 0;
+	while (y < game->height)
+	{
+		x = 0;
+		while (x < game->width)
+		{
+			if (game->map[y][x] != 'C' && game->map[y][x] != 'P'
+				&& game->map[y][x] != 'E' && game->map[y][x] != '1'
+				&& game->map[y][x] != '0')
+				return (ft_printf("Map error"), 1);
+            x++;
+		}
+        y++;
+	}
+	return (1);
+}
 
-// static int	exit_check(t_game *to_check)
-// {
-// 	int	x;
-// 	int	y;
-// 	int	exit;
+static int	exit_check(t_game *game)
+{
+	size_t	x;
+	size_t	y;
+	int	exit;
 
-// 	y = -1;
-// 	exit = 0;
-// 	while (++y < to_check->height)
-// 	{
-// 		x = -1;
-// 		while (++x < to_check->width)
-// 		{
-// 			if (to_check->map[y][x] == 'E')
-// 				exit++;
-// 		}
-// 	}
-// 	if (exit != 1)
-// 		return (ft_printf("Exit Error"), 1);
-// 	return (1);
-// }
+	y = 0;
+	exit = 0;
+	while (y < game->height)
+	{
+		x = 0;
+		while (x < game->width)
+		{
+			if (game->map[y][x] == 'E')
+				exit++;
+            x++;
+		}
+        y++;
+	}
+	if (exit != 1)
+		return (ft_printf("Exit Error"), 1);
+	return (1);
+}
 
-// static int	start_check(t_game *to_check)
-// {
-// 	int	x;
-// 	int	y;
-// 	int	start;
+static int	start_check(t_game *game)
+{
+	size_t	x;
+	size_t	y;
+	int	start;
 
-// 	y = -1;
-// 	start = 0;
-// 	while (++y < to_check->height)
-// 	{
-// 		x = -1;
-// 		while (++x < to_check->width)
-// 		{
-// 			if (to_check->map[y][x] == 'P')
-// 				start++;
-// 		}
-// 	}
-// 	if (start != 1)
-// 		return (ft_printf("Start Error"), 1);
-// 	return (1);
-// }
+	y = 0;
+	start = 0;
+	while (y < game->height)
+	{
+		x = 0;
+		while (x < game->width)
+		{
+			if (game->map[y][x] == 'P')
+				start++;
+            x++;
+		}
+        y++;
+	}
+	if (start != 1)
+		return (ft_printf("Start Error"), 1);
+	return (1);
+}
 
-// static int	collectible_check(t_game *to_check)
-// {
-// 	int	x;
-// 	int	y;
+static int	collectible_check(t_game *game)
+{
+	size_t	x;
+	size_t	y;
 
-// 	y = -1;
-// 	while (++y < to_check->height)
-// 	{
-// 		x = -1;
-// 		while (++x < to_check->width)
-// 		{
-// 			if (to_check->map[y][x] == 'C')
-// 				to_check->collectible++;
-// 		}
-// 	}
-// 	if (to_check->collectible < 1)
-// 		return (ft_printf("Collectible Error"), 1);
-// 	return (1);
-// }
+	y = 0;
+	while (y < game->height)
+	{
+		x = 0;
+		while (x < game->width)
+		{
+			if (game->map[y][x] == 'C')
+				game->to_collect++;
+            x++;
+		}
+        y++;
+	}
+	if (game->to_collect < 1)
+		return (ft_printf("Collectible Error"), 1);
+	return (1);
+}
 
-// int	ft_obj_check(t_game *to_check)
-// {
-// 	if (valid_obj_check(to_check) == 0)
-// 		return (ft_printf("The map has an invalid object.\n"), 1);
-// 	if (exit_check(to_check) == 0)
-// 		return (ft_printf("The map has an invalid object.\n"), 1);
-// 	if (start_check(to_check) == 0)
-// 		return (ft_printf("The map has an invalid object.\n"), 1);
-// 	if (collectible_check(to_check) == 0)
-// 		return (ft_printf("The map has an invalid object.\n"), 1);
-// 	return (1);
-// }
+int	ft_obj_check(t_game *game)
+{
+	if (valid_obj_check(game) == 0)
+		return (ft_printf("The map has an invalid object.\n"), 1);
+	if (exit_check(game) == 0)
+		return (ft_printf("The map must contain exactly one exit.\n"), 1);
+	if (start_check(game) == 0)
+		return (ft_printf("The map need 1 exit\n"), 1);
+	if (collectible_check(game) == 0)
+		return (ft_printf("The map need at least 1 collectible.\n"), 1);
+	return (1);
+}
