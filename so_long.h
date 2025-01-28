@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/28 11:16:35 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/28 13:36:38 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,18 +100,14 @@ int		loop_hook(t_game *game);
 void	draw_move_count(t_game *game);
 char	*ft_strdup(char *s1);
 int		ft_obj_check(t_game *game);
-int		ft_form_check(char *path, t_game *game);
 int		ft_wall_check(t_game *game);
 int		ft_map(t_game *game, char *path);
-int		open_file_and_gnl(char *path, int *fd, char **line);
-int		ft_get_map(t_game *game, char *path);
 
 	// init_map
-// char	**free_map(t_game *game);
-// int		process_map(char **map, char *line, t_game *game, size_t i);
-// char	**allocate_map(void);
-// char 	**read_map(int fd, t_game *game);
-// char	**load_map(const char *path, t_game *game);
+int		open_file_and_gnl(char *path, int *fd, char **line);
+int		ft_get_map(t_game *game, char *path);
+int		ft_form_check(char *path, t_game *game);
+int		init_mlx(t_game *game);
 
 	// init_game
 void	init_game(t_game *game);
@@ -184,6 +180,8 @@ void    load_move_bad(t_game *game);
 void	exit_game(t_game *game);
 char	**free_map(t_game *game);
 void	ft_clear(t_game *game);
+int		ft_free_close(char *line, int fd);
+int		free_close_error(char *line, int fd);
 
 	// Cleaning
 void	clear_tab(t_game *game, void **tab, int size);

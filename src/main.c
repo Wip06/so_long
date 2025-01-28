@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:44:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/28 11:08:05 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/28 13:35:42 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,33 +15,14 @@
 int	main(int ac, char **av)
 {
 	t_game	game;
-	
+
 	(void)ac;
 	init_game(&game);
-	srand(time(NULL));
-	if (ft_map(&game, av[1]) < 0)
-		return (ft_printf("Map error"), 1);
-	if (!game.map)
-	{
-		ft_printf("Failed to load map\n");
-		return (1);
-	}
+	if (ft_map(&game, av[1]) < 0 || !game.map)
+		return (ft_printf("Map error or load failed"), 1);
 	ft_printf("Map loaded: width = %d, height = %d\n", game.width, game.height);
-	game.mlx = mlx_init();
-	if (!game.mlx)
+	if (!init_mlx(&game))
 		return (1);
-	game.win = mlx_new_window(game.mlx, WIDTH, HEIGHT, "so_long");
-	if (!game.win)
-	{
-		ft_clear(&game);
-		return (1);
-	}
-	game.screen = mlx_new_image(game.mlx, WIDTH, HEIGHT);
-	if (!game.screen)
-	{
-		ft_clear(&game);
-		return (1);
-	}
 	load_animations(&game);
 	mlx_hook(game.win, 2, 1, key_press_hook, &game);
 	mlx_hook(game.win, 17, 0, destroy_hook, &game);

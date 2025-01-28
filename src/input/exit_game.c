@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/03 19:13:15 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/28 10:30:28 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/28 13:31:52 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,10 @@ void	exit_game(t_game *game)
 	mlx_loop_end(game->mlx);
 }
 
-char **free_map(t_game *game)
+char	**free_map(t_game *game)
 {
 	size_t	i;
-	
+
 	i = 0;
 	while (i < game->height)
 		free(game->map[i++]);
@@ -46,4 +46,17 @@ void	ft_clear(t_game *game)
 	mlx_destroy_display(game->mlx);
 	free(game->mlx);
 	free_map(game);
+}
+
+int	ft_free_close(char *line, int fd)
+{
+	free(line);
+	close(fd);
+	return (0);
+}
+
+int	free_close_error(char *line, int fd)
+{
+	ft_free_close(line, fd);
+	return (ft_printf("FORM_ERR"), 1);
 }

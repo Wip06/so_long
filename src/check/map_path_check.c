@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 10:13:03 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/28 09:27:24 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/28 13:22:12 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,14 @@ void	ft_fill_x(t_game *game, char *access_map, size_t i, int *flag)
 	y = game->height;
 	if (access_map[i])
 	{
-		if (i > 0 && !access_map[i - 1] && game->map[(i - 1) / x][(i - 1) % x] != '1')
+		if (i > 0 && !access_map[i - 1] && game->map[(i - 1) / x]
+			[(i - 1) % x] != '1')
 		{
 			access_map[i - 1] = 1;
 			*flag = 1;
 		}
-		if (i + 1 < x * y && !access_map[i + 1] && game->map[(i + 1) / x][(i + 1) % x] != '1')
+		if (i + 1 < x * y && !access_map[i + 1] && game->map[(i + 1) / x]
+			[(i + 1) % x] != '1')
 		{
 			access_map[i + 1] = 1;
 			*flag = 1;
@@ -43,12 +45,14 @@ void	ft_fill_y(t_game *game, char *access_map, size_t i, int *flag)
 	y = game->height;
 	if (access_map[i])
 	{
-		if (i + x < x * y && !access_map[i + x] && game->map[(i + x) / x][(i + x) % x] != '1')
+		if (i + x < x * y && !access_map[i + x] && game->map[(i + x) / x]
+			[(i + x) % x] != '1')
 		{
 			access_map[i + x] = 1;
 			*flag = 1;
 		}
-		if ( i >= x && !access_map[i - x] && game->map[(i - x) / x][(i - x) % x] != '1')
+		if (i >= x && !access_map[i - x] && game->map[(i - x) / x]
+			[(i - x) % x] != '1')
 		{
 			access_map[i - x] = 1;
 			*flag = 1;
@@ -91,18 +95,15 @@ int	ft_map_path_check(t_game *game)
 		i++;
 	}
 	ft_flood_fill(game, access_map);
-	i = 0;
-	while (i < game->height * game->width)
+	i = -1;
+	while (++i < game->height * game->width)
 	{
 		if ((game->map[i / game->width][i % game->width] == 'E' || game->map[i
 				/ game->width][i % game->width] == 'C') && !access_map[i])
 		{
-			ft_printf("i value: %d\n", i);
-			ft_printf("game value: %c\n", game->map[i / game->width][i % game->width]);
 			free(access_map);
 			return (ft_printf("Error path"), 1);
 		}
-		i++;
 	}
 	free(access_map);
 	return (1);

@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 21:00:39 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/23 14:28:07 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/28 13:32:27 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,4 +61,3 @@ char	*ft_strjoin(char *left_str, char *buff)
 	free(left_str);
 	return (new_str);
 }
-
