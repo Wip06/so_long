@@ -6,13 +6,13 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 16:17:56 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/27 15:16:22 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/28 10:48:35 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../so_long.h"
 
-static int	valid_obj_check(t_game *game)
+static int	min_obj_check(t_game *game)
 {
 	size_t	x;
 	size_t	y;
@@ -72,7 +72,10 @@ static int	start_check(t_game *game)
 		while (x < game->width)
 		{
 			if (game->map[y][x] == 'P')
+			{
+				ft_pos_player(game);
 				start++;
+			}
             x++;
 		}
         y++;
@@ -106,7 +109,7 @@ static int	collectible_check(t_game *game)
 
 int	ft_obj_check(t_game *game)
 {
-	if (valid_obj_check(game) == 0)
+	if (min_obj_check(game) == 0)
 		return (ft_printf("The map has an invalid object.\n"), 1);
 	if (exit_check(game) == 0)
 		return (ft_printf("The map must contain exactly one exit.\n"), 1);

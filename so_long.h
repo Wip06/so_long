@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/27 16:47:42 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/28 11:16:35 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,11 +107,11 @@ int		open_file_and_gnl(char *path, int *fd, char **line);
 int		ft_get_map(t_game *game, char *path);
 
 	// init_map
-char	**free_map(t_game *game);
-int		process_map(char **map, char *line, t_game *game, size_t i);
-char	**allocate_map(void);
-char 	**read_map(int fd, t_game *game);
-char	**load_map(const char *path, t_game *game);
+// char	**free_map(t_game *game);
+// int		process_map(char **map, char *line, t_game *game, size_t i);
+// char	**allocate_map(void);
+// char 	**read_map(int fd, t_game *game);
+// char	**load_map(const char *path, t_game *game);
 
 	// init_game
 void	init_game(t_game *game);
@@ -123,8 +123,6 @@ void	print_things(t_game *game);
 
 	// put_pixel
 void	ft_put_raw_pixel(t_game *game, int x, int y, int color);
-void	ft_put_big_pixel(t_game *game, int x, int y, int color);
-void	ft_put_pixel(t_game *game, int x, int y, int color);
 void	ft_transparent(t_game *game, t_img *img, int x, int y);
 void	ft_rev_transparent(t_game *game, t_img *img, int x, int y);
 
@@ -150,16 +148,9 @@ int	ft_putnbr_fd(int n, int fd);
 int	ft_putunbr_fd(unsigned long n, int fd);
 int	ft_puthex_fd(unsigned long n, int fd, int maj);
 
-	// Map_validation
-int		check_min_elements(t_game *game);
-int		check_borders(t_game *game);
-int		check_elements(char *line);
-int		validate_map(t_game *game);
-int		check_pos(t_game *game, int i, int j, int *player_found);
-
 	// Map path check
-void	ft_close_x_fill(t_game *game, char *access_map, size_t i, int *flag);
-void	ft_close_y_fill(t_game *game, char *access_map, size_t i, int *flag);
+void	ft_fill_x(t_game *game, char *access_map, size_t i, int *flag);
+void	ft_fill_y(t_game *game, char *access_map, size_t i, int *flag);
 void	ft_flood_fill(t_game *game, char *access_map);
 int		ft_map_path_check(t_game *game);
 
@@ -172,6 +163,7 @@ void	update_cam_pos(t_game *game);
 void	update_player_pos(t_game *game);
 int		loop_hook(t_game *game);
 char	get_tile(t_game *game, int x, int y);
+void	ft_pos_player(t_game *game);
 
 	// collect
 void	collect_item(t_game *game);
@@ -190,6 +182,7 @@ void    load_move_bad(t_game *game);
 
 	// Exit_game
 void	exit_game(t_game *game);
+char	**free_map(t_game *game);
 void	ft_clear(t_game *game);
 
 	// Cleaning

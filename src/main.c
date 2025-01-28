@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:44:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/27 15:38:10 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/28 11:08:05 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ int	main(int ac, char **av)
 	(void)ac;
 	init_game(&game);
 	srand(time(NULL));
-//	game.map = load_map("assets/maps/example_map.ber", &game);
 	if (ft_map(&game, av[1]) < 0)
 		return (ft_printf("Map error"), 1);
 	if (!game.map)
@@ -27,9 +26,7 @@ int	main(int ac, char **av)
 		ft_printf("Failed to load map\n");
 		return (1);
 	}
-	// // if (!validate_map(&game))
-	// 	ft_printf("QQQQQQQ");
-	ft_printf("Map loaded: width = %zu, height = %zu\n", game.width, game.height);
+	ft_printf("Map loaded: width = %d, height = %d\n", game.width, game.height);
 	game.mlx = mlx_init();
 	if (!game.mlx)
 		return (1);
@@ -79,10 +76,6 @@ void	init_game(t_game *game)
 	game->cam_target_x = 3.0;
 	game->cam_target_y = 4.0;
 	game->scale = 3;
-	game->player_target_x = 1;
-	game->player_target_y = 1;
-	game->player_x = game->player_target_x;
-	game->player_y = game->player_target_y;
 	game->moves = 0;
 	game->collect = 0;
 	game->exit_count = 0;

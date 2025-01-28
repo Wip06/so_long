@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/21 23:12:03 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/27 11:14:43 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/28 11:05:52 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,4 +50,30 @@ char	get_tile(t_game *game, int x, int y)
 	if (x < 0 || x >= (int)game->width || y < 0 || y >= (int)game->height)
 		return ('1');
 	return (game->map[y][x]);
+}
+
+void	ft_pos_player(t_game *game)
+{
+	size_t	x;
+	size_t	y;
+
+	y = 0;
+	while (y < game->height)
+	{
+		x = 0;
+		while (x < game->width)
+		{
+			if (game->map[y][x] == 'P')
+			{
+				game->player_target_x = x;
+				game->player_target_y = y;
+				game->player_x = game->player_target_x;
+				game->player_y = game->player_target_y;
+				game->cam_x = x;
+				game->cam_y = y;
+			}
+			x++;
+		}
+		y++;
+	}
 }

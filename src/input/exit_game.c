@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/03 19:13:15 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/15 12:08:27 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/28 10:30:28 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,17 @@
 void	exit_game(t_game *game)
 {
 	mlx_loop_end(game->mlx);
+}
+
+char **free_map(t_game *game)
+{
+	size_t	i;
+	
+	i = 0;
+	while (i < game->height)
+		free(game->map[i++]);
+	free(game->map);
+	return (NULL);
 }
 
 void	ft_clear(t_game *game)

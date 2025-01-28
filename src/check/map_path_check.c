@@ -6,13 +6,13 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 10:13:03 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/27 16:38:53 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/28 09:27:24 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../so_long.h"
 
-void	ft_close_x_fill(t_game *game, char *access_map, size_t i, int *flag)
+void	ft_fill_x(t_game *game, char *access_map, size_t i, int *flag)
 {
 	size_t	x;
 	size_t	y;
@@ -34,7 +34,7 @@ void	ft_close_x_fill(t_game *game, char *access_map, size_t i, int *flag)
 	}
 }
 
-void	ft_close_y_fill(t_game *game, char *access_map, size_t i, int *flag)
+void	ft_fill_y(t_game *game, char *access_map, size_t i, int *flag)
 {
 	size_t	x;
 	size_t	y;
@@ -43,7 +43,7 @@ void	ft_close_y_fill(t_game *game, char *access_map, size_t i, int *flag)
 	y = game->height;
 	if (access_map[i])
 	{
-		if (i + x < y && !access_map[i + x] && game->map[(i + x) / x][(i + x) % x] != '1')
+		if (i + x < x * y && !access_map[i + x] && game->map[(i + x) / x][(i + x) % x] != '1')
 		{
 			access_map[i + x] = 1;
 			*flag = 1;
@@ -67,8 +67,8 @@ void	ft_flood_fill(t_game *game, char *access_map)
 		i = 0;
 		while (i < game->width * game->height)
 		{
-			ft_close_x_fill(game, access_map, i, &flag);
-			ft_close_y_fill(game, access_map, i, &flag);
+			ft_fill_x(game, access_map, i, &flag);
+			ft_fill_y(game, access_map, i, &flag);
 			i++;
 		}
 		if (!flag)
@@ -97,6 +97,8 @@ int	ft_map_path_check(t_game *game)
 		if ((game->map[i / game->width][i % game->width] == 'E' || game->map[i
 				/ game->width][i % game->width] == 'C') && !access_map[i])
 		{
+			ft_printf("i value: %d\n", i);
+			ft_printf("game value: %c\n", game->map[i / game->width][i % game->width]);
 			free(access_map);
 			return (ft_printf("Error path"), 1);
 		}

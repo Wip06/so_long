@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/21 11:08:25 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/15 15:25:32 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/28 10:13:19 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	ft_put_raw_pixel(t_game *game, int x, int y, int color)
 	data[y * screen->width + x] = color;
 }
 
-void	ft_put_big_pixel(t_game *game, int x, int y, int color)
+static void	ft_put_big_pixel(t_game *game, int x, int y, int color)
 {
 	int	i;
 	int	j;
@@ -42,7 +42,7 @@ void	ft_put_big_pixel(t_game *game, int x, int y, int color)
 	}
 }
 
-void	ft_put_pixel(t_game *game, int x, int y, int color)
+static void	ft_put_pixel(t_game *game, int x, int y, int color)
 {
 	x = (int)(((float)x - (game->cam_x * 32)) * game->scale) + WIDTH / 2;
 	y = (int)(((float)y - (game->cam_y * 32)) * game->scale) + HEIGHT / 2;
