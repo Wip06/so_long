@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 16:17:56 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/28 13:08:50 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/30 12:03:27 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,12 @@ static int	min_obj_check(t_game *game)
 			if (game->map[y][x] != 'C' && game->map[y][x] != 'P'
 				&& game->map[y][x] != 'E' && game->map[y][x] != '1'
 				&& game->map[y][x] != '0')
-				return (ft_printf("Map error"), 1);
+				return (ft_printf("Map error\n"), -1);
 			x++;
 		}
 		y++;
 	}
-	return (1);
+	return (0);
 }
 
 static int	exit_check(t_game *game)
@@ -54,8 +54,8 @@ static int	exit_check(t_game *game)
 		y++;
 	}
 	if (exit != 1)
-		return (ft_printf("Exit Error"), 1);
-	return (1);
+		return (ft_printf("Exit Error\n"), -1);
+	return (0);
 }
 
 static int	start_check(t_game *game)
@@ -81,8 +81,8 @@ static int	start_check(t_game *game)
 		y++;
 	}
 	if (start != 1)
-		return (ft_printf("Start Error"), 1);
-	return (1);
+		return (ft_printf("Start Error\n"), -1);
+	return (0);
 }
 
 static int	collectible_check(t_game *game)
@@ -103,19 +103,19 @@ static int	collectible_check(t_game *game)
 		y++;
 	}
 	if (game->to_collect < 1)
-		return (ft_printf("Collectible Error"), 1);
-	return (1);
+		return (ft_printf("Collectible Error\n"), -1);
+	return (0);
 }
 
 int	ft_obj_check(t_game *game)
 {
-	if (min_obj_check(game) == 0)
-		return (ft_printf("The map has an invalid object.\n"), 1);
-	if (exit_check(game) == 0)
-		return (ft_printf("The map must contain exactly one exit.\n"), 1);
-	if (start_check(game) == 0)
-		return (ft_printf("The map need 1 exit\n"), 1);
-	if (collectible_check(game) == 0)
-		return (ft_printf("The map need at least 1 collectible.\n"), 1);
-	return (1);
+	if (min_obj_check(game) == -1)
+		return (ft_printf("The map has an invalid object.\n"), -1);
+	if (exit_check(game) == -1)
+		return (ft_printf("The map must contain exactly one exit.\n"), -1);
+	if (start_check(game) == -1)
+		return (ft_printf("The map need 1 exit\n"), -1);
+	if (collectible_check(game) == -1)
+		return (ft_printf("The map need at least 1 collectible.\n"), -1);
+	return (0);
 }

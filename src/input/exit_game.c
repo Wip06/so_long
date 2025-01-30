@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/03 19:13:15 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/28 13:31:52 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/30 12:04:55 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,15 +17,21 @@ void	exit_game(t_game *game)
 	mlx_loop_end(game->mlx);
 }
 
-char	**free_map(t_game *game)
+void	free_map(t_game *game)
 {
 	size_t	i;
 
+	if (!game->map)
+		return ;
 	i = 0;
 	while (i < game->height)
-		free(game->map[i++]);
+	{
+		if (game->map[i])	
+			free(game->map[i]);
+		i++;
+	}
 	free(game->map);
-	return (NULL);
+	game->map = NULL;
 }
 
 void	ft_clear(t_game *game)
@@ -36,15 +42,7 @@ void	ft_clear(t_game *game)
 	clear_tab(game, game->idle_bad, 5);
 	clear_tab(game, game->attack_bad, 10);
 	clear_tab(game, game->move_bad, 8);
-	mlx_destroy_image(game->mlx, game->wall);
-	mlx_destroy_image(game->mlx, game->floor);
-	mlx_destroy_image(game->mlx, game->exit);
-	mlx_destroy_image(game->mlx, game->sea);
-	mlx_destroy_image(game->mlx, game->collectible);
-	mlx_destroy_image(game->mlx, game->screen);
-	mlx_destroy_window(game->mlx, game->win);
-	mlx_destroy_display(game->mlx);
-	free(game->mlx);
+	ft_clear_img(game);
 	free_map(game);
 }
 
@@ -58,5 +56,5 @@ int	ft_free_close(char *line, int fd)
 int	free_close_error(char *line, int fd)
 {
 	ft_free_close(line, fd);
-	return (ft_printf("FORM_ERR"), 1);
+	return (ft_printf("Error Form\n"), 1);
 }

@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/28 13:36:38 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/30 11:29:38 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -178,7 +178,7 @@ void    load_move_bad(t_game *game);
 
 	// Exit_game
 void	exit_game(t_game *game);
-char	**free_map(t_game *game);
+void	free_map(t_game *game);
 void	ft_clear(t_game *game);
 int		ft_free_close(char *line, int fd);
 int		free_close_error(char *line, int fd);
@@ -186,6 +186,8 @@ int		free_close_error(char *line, int fd);
 	// Cleaning
 void	clear_tab(t_game *game, void **tab, int size);
 int		destroy_hook(t_game	*game);
+void	ft_clear_img(t_game *game);
+int		clear_ft_map(t_game *game);
 
 	// Animations
 float	distance_to_target(t_game *game);

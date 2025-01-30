@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:44:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/28 13:35:42 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/30 13:37:29 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,20 @@ int	main(int ac, char **av)
 {
 	t_game	game;
 
-	(void)ac;
+	if (ac < 2)
+		return (ft_printf("Error, you have to put 2 args\n", 1) -1);
+	if (ac > 2)
+		return (ft_printf("Error, you have too many args (2 needed)\n", 1) -1);
 	init_game(&game);
-	if (ft_map(&game, av[1]) < 0 || !game.map)
-		return (ft_printf("Map error or load failed"), 1);
-	ft_printf("Map loaded: width = %d, height = %d\n", game.width, game.height);
+	if (ft_map(&game, av[1]) == -1 || !game.map)
+	{
+		clear_ft_map(&game);
+		return (-1);	
+	}
+	else 
+		ft_printf("Map Valid!\n", 1);
 	if (!init_mlx(&game))
-		return (1);
+		return (-1);
 	load_animations(&game);
 	mlx_hook(game.win, 2, 1, key_press_hook, &game);
 	mlx_hook(game.win, 17, 0, destroy_hook, &game);

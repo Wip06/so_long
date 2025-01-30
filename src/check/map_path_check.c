@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 10:13:03 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/28 13:22:12 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/30 12:03:39 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ int	ft_map_path_check(t_game *game)
 
 	access_map = malloc(game->width * game->height);
 	if (!access_map)
-		return (ft_printf("Error allocation"), 1);
+		return (ft_printf("Error allocation\n"), -1);
 	i = 0;
 	while (i < game->width * game->height)
 	{
@@ -102,7 +102,7 @@ int	ft_map_path_check(t_game *game)
 				/ game->width][i % game->width] == 'C') && !access_map[i])
 		{
 			free(access_map);
-			return (ft_printf("Error path"), 1);
+			return (ft_printf("Error path\n"), -1);
 		}
 	}
 	free(access_map);
