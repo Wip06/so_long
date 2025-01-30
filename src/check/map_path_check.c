@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 10:13:03 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/30 12:03:39 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/30 19:26:01 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,7 @@ int	ft_map_path_check(t_game *game)
 				/ game->width][i % game->width] == 'C') && !access_map[i])
 		{
 			free(access_map);
-			return (ft_printf("Error path\n"), -1);
+			return (-1);
 		}
 	}
 	free(access_map);

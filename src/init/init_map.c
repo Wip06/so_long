@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/28 11:51:52 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/30 12:11:19 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/30 19:45:58 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int	open_file_and_gnl(char *path, int *fd, char **line)
 {
 	*fd = open(path, O_RDONLY);
 	if (*fd < 0)
-		return (ft_printf("FD_ERR\n"), 1);
+		return (ft_printf("FD_ERR\n"), -1);
 	*line = get_next_line(*fd);
 	if (!*line)
 		return (ft_printf("Empty file error\n"), 1);
@@ -30,7 +30,7 @@ int	ft_form_check(char *path, t_game *game)
 	char	*line;
 
 	if (open_file_and_gnl(path, &fd, &line) != 1)
-		return (1);
+		return (ft_free_close(line, fd) - 1);
 	len = ft_strlen(line);
 	if (line[len - 1] == '\n')
 		len -= 1;

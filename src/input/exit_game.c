@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/03 19:13:15 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/30 12:04:55 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/30 19:12:59 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	free_map(t_game *game)
 	i = 0;
 	while (i < game->height)
 	{
-		if (game->map[i])	
+		if (game->map[i])
 			free(game->map[i]);
 		i++;
 	}

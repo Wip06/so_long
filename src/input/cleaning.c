@@ -65,6 +65,5 @@ int	clear_ft_map(t_game *game)
 		free(game->mlx);
 		game->mlx = NULL;
 	}
-	return (ft_printf("Map error or load failed\n", 1), -1);
+	return (-1);
 }
-

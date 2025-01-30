@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:44:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/30 13:37:29 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/30 19:12:40 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,16 +17,16 @@ int	main(int ac, char **av)
 	t_game	game;
 
 	if (ac < 2)
-		return (ft_printf("Error, you have to put 2 args\n", 1) -1);
+		return (ft_printf("Error, you have to put 2 args\n", 1) - 1);
 	if (ac > 2)
-		return (ft_printf("Error, you have too many args (2 needed)\n", 1) -1);
+		return (ft_printf("Error, you have too many args (2 needed)\n", 1) - 1);
 	init_game(&game);
 	if (ft_map(&game, av[1]) == -1 || !game.map)
 	{
 		clear_ft_map(&game);
-		return (-1);	
+		return (-1);
 	}
-	else 
+	else
 		ft_printf("Map Valid!\n", 1);
 	if (!init_mlx(&game))
 		return (-1);
