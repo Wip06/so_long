@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/30 19:43:07 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/31 12:18:17 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ void	init_game(t_game *game)
 	game->bad_x = game->bad_target_x;
 	game->bad_y = game->bad_target_x;
 	game->curr_death = 0;
+	game->to_collect = 0;
 }
 
 int	load_textures(t_game *game)

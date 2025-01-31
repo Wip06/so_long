@@ -1,6 +1,6 @@
 CC = cc
 
-CFLAGS = -Wall -Werror -Wextra -g -fsanitize=address
+CFLAGS = -Wall -Werror -Wextra 
 
 SRCS = src/main.c src/init/init_game.c src/init/init_map.c src/init/init_mlx.c src/bonus/init_game_bonus.c src/utils/get_next_line_bonus.c src/utils/get_next_line_utils_bonus.c \
 		src/input/put_pixel.c src/input/key_hook.c src/input/manage_player_positions.c src/input/collect.c \

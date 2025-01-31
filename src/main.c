@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:44:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/30 19:12:40 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/31 12:19:48 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,11 @@ int	main(int ac, char **av)
 {
 	t_game	game;
 
-	if (ac < 2)
-		return (ft_printf("Error, you have to put 2 args\n", 1) - 1);
-	if (ac > 2)
-		return (ft_printf("Error, you have too many args (2 needed)\n", 1) - 1);
+	if (ac < 2 || ac > 2)
+	{
+		ft_printf("Error, you have to put strictly 2 args \n", 1);
+		return (-1);
+	}
 	init_game(&game);
 	if (ft_map(&game, av[1]) == -1 || !game.map)
 	{
@@ -73,5 +74,6 @@ void	init_game(t_game *game)
 	game->bad_x = game->bad_target_x;
 	game->bad_y = game->bad_target_x;
 	game->curr_death = 0;
+	game->to_collect = 0;
 }
 #endif

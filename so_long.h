@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/30 19:45:08 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/31 10:26:39 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,49 +51,49 @@
 
 typedef struct s_game
 {
-	void	*mlx;				// Instance MLX
-	void	*win;				// Fenetre MLX
-	void	*screen;			// Image dans lequel on affiche tout
-	char	**map;				// Map (2D)
-	size_t	width;				// Largeur de la map
-	size_t	height;				// Hauteur de la map
-	float	cam_x;				// Position Horizontale de la cam
-	float	cam_y;				// Position verticale de la cam
-	float	cam_target_x;		// Direction de la cam horizontale
-	float	cam_target_y;		// Direction de la cam verticale
-	float	player_x;			// Position horizontale player sur la map
-	float	player_y;			// Position verticale player sur la map
-	int 	scale;				// Echelle de "zoom"
-	int	 	player_target_x;	// Direction deplacement Horizontal
-	int		player_target_y;	// Direction deplacement Vertical
-	int		collect;			// Nb collectible (C)
+	void	*mlx;
+	void	*win;
+	void	*screen;
+	char	**map;
+	size_t	width;
+	size_t	height;
+	float	cam_x;
+	float	cam_y;
+	float	cam_target_x;
+	float	cam_target_y;
+	float	player_x;
+	float	player_y;
+	int 	scale;
+	int	 	player_target_x;
+	int		player_target_y;
+	int		collect;
 	int 	to_collect;
-	int		exit_count;			// Nb de Sortie (E)
-	int		moves;				// Nb move
-	void	*wall;				// Texture wall
-	void	*floor;				// Texture Sol
-	void	*player;			// Texture player
-	void	*exit;				// Texture sortie
-	void	*collectible;		// Texture collectible
-	void	*wait_cat[7];		// Animation d'attente
-	void	*move_cat[7];		// Animation de mouvement
-	void	*dead_cat[10];		// Animation de mort
-	void	*idle_bad[5];		// Animation attente enemi
-	void	*attack_bad[10];	// Animation attaque
-	void	*move_bad[8];		// Animation mouvement
+	int		exit_count;
+	int		moves;
+	void	*wall;
+	void	*floor;
+	void	*player;
+	void	*exit;
+	void	*collectible;
+	void	*wait_cat[7];
+	void	*move_cat[7];
+	void	*dead_cat[10];
+	void	*idle_bad[5];
+	void	*attack_bad[10];
+	void	*move_bad[8];
 	int		curr_death;
-	t_img	*sea;				// Tile Ocean
-	int		current_frame;		// Frequence d'affichage
-	int		wait_frame;			// Nombre de sprite d'attente
-	int 	move_frame;			// Nombre de sprite de mouvement
-	int		death_frame;		// Nombre de sprite de mort
-	int		idle_frame;			// Nombre de sprite d'attente enemi
-	int		attack_frame;		// Nombre de sprite d'attaque
-	int		move_bad_frame;		// Nombre de sprite de deplacement bad
-	float	bad_x;				// Position horizontale enemi
-	float	bad_y;				// Position verticale enemi
-	int		bad_target_x;		// Direction deplacement Horizontale enemi
-	int		bad_target_y;		// Direction deplacement Verticale enemi
+	t_img	*sea;
+	int		current_frame;
+	int		wait_frame;
+	int 	move_frame;
+	int		death_frame;
+	int		idle_frame;
+	int		attack_frame;
+	int		move_bad_frame;
+	float	bad_x;
+	float	bad_y;
+	int		bad_target_x;
+	int		bad_target_y;
 }				t_game;
 
 int		loop_hook(t_game *game);

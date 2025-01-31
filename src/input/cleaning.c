@@ -36,21 +36,21 @@ int	destroy_hook(t_game *game)
 
 void	ft_clear_img(t_game *game)
 {
-	if (game->wall)
+	if (game->wall != NULL)
 		mlx_destroy_image(game->mlx, game->wall);
-	if (game->floor)
+	if (game->floor != NULL)
 		mlx_destroy_image(game->mlx, game->floor);
-	if (game->exit)
+	if (game->exit != NULL)
 		mlx_destroy_image(game->mlx, game->exit);
-	if (game->sea)
+	if (game->sea != NULL)
 		mlx_destroy_image(game->mlx, game->sea);
-	if (game->collectible)
+	if (game->collectible != NULL)
 		mlx_destroy_image(game->mlx, game->collectible);
-	if (game->screen)
+	if (game->screen != NULL)
 		mlx_destroy_image(game->mlx, game->screen);
-	if (game->win)
+	if (game->win != NULL)
 		mlx_destroy_window(game->mlx, game->win);
-	if (game->mlx)
+	if (game->mlx != NULL)
 	{
 		mlx_destroy_display(game->mlx);
 		free(game->mlx);
