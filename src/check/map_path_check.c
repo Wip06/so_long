@@ -6,13 +6,13 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 10:13:03 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/30 19:26:01 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/31 15:31:21 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../so_long.h"
 
-void	ft_fill_x(t_game *game, char *access_map, size_t i, int *flag)
+static void	ft_fill_x(t_game *game, char *access_map, size_t i, int *flag)
 {
 	size_t	x;
 	size_t	y;
@@ -36,7 +36,7 @@ void	ft_fill_x(t_game *game, char *access_map, size_t i, int *flag)
 	}
 }
 
-void	ft_fill_y(t_game *game, char *access_map, size_t i, int *flag)
+static void	ft_fill_y(t_game *game, char *access_map, size_t i, int *flag)
 {
 	size_t	x;
 	size_t	y;
@@ -60,7 +60,7 @@ void	ft_fill_y(t_game *game, char *access_map, size_t i, int *flag)
 	}
 }
 
-void	ft_flood_fill(t_game *game, char *access_map)
+static void	ft_flood_fill(t_game *game, char *access_map)
 {
 	size_t	i;
 	int		flag;

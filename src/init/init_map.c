@@ -6,13 +6,13 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/28 11:51:52 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/30 19:45:58 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/31 15:33:13 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../so_long.h"
 
-int	open_file_and_gnl(char *path, int *fd, char **line)
+static int	open_file_and_gnl(char *path, int *fd, char **line)
 {
 	*fd = open(path, O_RDONLY);
 	if (*fd < 0)

@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 10:36:55 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/27 11:18:45 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/31 14:27:21 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,19 +17,19 @@ int	load_textures(t_game *game)
 {
 	game->wall = load(game, "assets/sprites/tileset/big_rock.xpm");
 	if (!game->wall)
-		return (ft_printf("Error: Failed to load wall texture\n", 1), 0);
+		return (ft_printf("Error: Failed to load wall texture\n", 1), -1);
 	game->collectible = load(game, "assets/sprites/tileset/collectible.xpm");
 	if (!game->collectible)
 		return (ft_printf("Error: Failed to load collectible texture\n",
-				1), 0);
+				1), -1);
 	game->floor = load(game, "assets/sprites/tileset/grass_flower.xpm");
 	if (!game->floor)
-		return (ft_printf("Error: Failed to load floor texture\n", 1), 0);
+		return (ft_printf("Error: Failed to load floor texture\n", 1), -1);
 	game->exit = load(game, "assets/sprites/tileset/ladder_1.xpm");
 	if (!game->collectible)
 		return (ft_printf("Error: Failed to load collectible texture\n",
-				1), 0);
-	return (1);
+				1), -1);
+	return (0);
 }
 
 void	ft_moving_water(t_game *game, int i, int j)

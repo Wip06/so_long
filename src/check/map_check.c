@@ -6,7 +6,7 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 12:18:18 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/31 12:10:53 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/01/31 13:42:43 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,19 +53,10 @@ int	ft_map(t_game *game, char *path)
 	if (ft_get_map(game, path) == -1)
 		return (ft_printf("Error Map\n"), -1);
 	if (ft_wall_check(game) == -1)
-	{
-		// ft_clear(game);
 		return (ft_printf("Error Wall\n"), -1);
-	}
 	if (ft_obj_check(game) == -1)
-	{
-		//ft_clear(game);
 		return (ft_printf("Error Object\n"), -1);
-	}
 	if (ft_map_path_check(game) == -1)
-	{
-		//ft_clear(game);
 		return (ft_printf("Error Map path\n"), -1);
-	}
 	return (0);
 }
