@@ -6,15 +6,15 @@
 /*   By: ycandela <ycandela@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 10:45:23 by ycandela          #+#    #+#             */
-/*   Updated: 2025/01/31 15:41:13 by ycandela         ###   ########.fr       */
+/*   Updated: 2025/02/03 11:02:54 by ycandela         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef SO_LONG_H
 # define SO_LONG_H
 
-# include "mlx/mlx.h"
-# include "mlx/mlx_int.h"
+# include ".mlx/mlx.h"
+# include ".mlx/mlx_int.h"
 # include <stdio.h>
 # include <stdlib.h>
 # include <stdarg.h>
